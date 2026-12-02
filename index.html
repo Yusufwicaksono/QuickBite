@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="QuickBite menyajikan burger, ayam crispy, dan makanan favorit dengan rasa lezat, layanan cepat, dan harga bersahabat.">
+  <meta name="theme-color" content="#c9141e">
+  <title>QUICKBITE — Delicious Food, Happy Moments!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <nav class="navbar container" aria-label="Navigasi utama">
+      <a class="brand" href="#home" aria-label="QuickBite, ke halaman utama">
+        <span class="brand-mark" aria-hidden="true">🍔</span><span class="brand-name">Quick<span>Bite</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Buka navigasi" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button>
+      <div class="nav-links" id="primary-nav">
+        <a href="#home">Home</a><a href="#about">About Us</a><a href="#menu">Menu</a><a href="#promotions">Promotions</a><a href="#blog">Blog</a><a href="#contact">Contact</a>
+        <button class="cart-button" id="open-cart" type="button" aria-label="Keranjang, 0 item">🛒 Cart <span class="cart-count" id="cart-count" aria-live="polite">0</span></button>
+        <a class="button button-primary nav-order" href="https://wa.me/6281226470386?text=Halo%20QuickBite%2C%20saya%20ingin%20memesan." target="_blank" rel="noopener noreferrer">Order Now <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-shade"></div>
+      <div class="container hero-content reveal">
+        <span class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span> Fresh, fast & made with love</span>
+        <h1>Welcome to<br><span class="hero-brand">Quick<span>Bite</span></span></h1>
+        <h2>Delicious Food,<br class="mobile-break"> Happy Moments!</h2>
+        <p>Fast Service <i>•</i> Great Taste <i>•</i> Affordable Price</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#menu">Explore Our Menu <span aria-hidden="true">→</span></a>
+          <a class="button button-outline-light" href="https://wa.me/6281226470386?text=Halo%20QuickBite%2C%20saya%20ingin%20memesan." target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🛒</span> Order Now</a>
+        </div>
+        <div class="hero-note"><span class="hero-note-icon">✦</span> The good stuff, served quick.</div>
+      </div>
+      <a class="scroll-cue" href="#about" aria-label="Gulir ke About Us"><span></span> Scroll to discover</a>
+    </section>
+
+    <section class="about section-pad" id="about">
+      <div class="container about-grid">
+        <div class="about-photo reveal">
+          <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=950&q=85" alt="Suasana hangat restoran QuickBite" loading="lazy">
+          <div class="photo-stamp"><span>GOOD FOOD</span><strong>Good Mood!</strong><span>Since day one ✦</span></div>
+          <div class="photo-accent" aria-hidden="true">✦</div>
+        </div>
+        <div class="about-copy reveal">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> A little about us</span>
+          <h2 class="section-title">Good food.<br><span>Good mood.</span></h2>
+          <p>Di QuickBite, kami percaya momen bahagia bisa dimulai dari gigitan pertama. Kami menyajikan makanan favorit dengan bahan segar, rasa yang selalu bikin kangen, dan harga yang ramah di kantong.</p>
+          <p>Dari burger juicy hingga ayam crispy yang renyah, semua dibuat dengan sepenuh hati dan disajikan secepat yang kamu suka.</p>
+          <div class="features">
+            <div class="feature"><span class="feature-icon">♧</span><strong>Fresh<br>Ingredients</strong></div>
+            <div class="feature"><span class="feature-icon">ϟ</span><strong>Fast<br>Service</strong></div>
+            <div class="feature"><span class="feature-icon">♥</span><strong>Great<br>Taste</strong></div>
+          </div>
+        </div>
+        <div class="values reveal">
+          <article class="value-card">
+            <span class="value-icon">◎</span><div><h3>Our Vision</h3><p>Menjadi restoran fast food pilihan utama untuk momen istimewa setiap hari.</p></div>
+          </article>
+          <article class="value-card">
+            <span class="value-icon">↗</span><div><h3>Our Mission</h3><p>Menyajikan makanan lezat dengan pelayanan cepat dan kualitas terbaik.</p></div>
+          </article>
+          <div class="values-note"><span>Made fresh.</span> Served with a smile.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu-section section-pad" id="menu">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> Find your new favorite</span>
+          <h2 class="section-title">The menu<span>.</span></h2>
+          <p>Cravings? We've got you. Made fresh, just for you.</p>
+        </div>
+        <div class="menu-controls reveal">
+          <div class="filter-list" role="group" aria-label="Filter kategori menu">
+            <button class="filter-button is-active" type="button" data-category="All" aria-pressed="true">All <span>4</span></button>
+            <button class="filter-button" type="button" data-category="Burger" aria-pressed="false">Burger</button>
+            <button class="filter-button" type="button" data-category="Chicken" aria-pressed="false">Chicken</button>
+            <button class="filter-button" type="button" data-category="Snacks" aria-pressed="false">Snacks</button>
+            <button class="filter-button" type="button" data-category="Drinks" aria-pressed="false">Drinks</button>
+          </div>
+          <label class="search-box"><span class="sr-only">Cari menu</span><input id="menu-search" type="search" placeholder="Search something delicious..." autocomplete="off"><span aria-hidden="true">⌕</span></label>
+        </div>
+        <div class="menu-grid" id="menu-grid" aria-live="polite"></div>
+        <p class="no-results" id="no-results" hidden>No menu items match your search. Try another craving!</p>
+        <div class="menu-bottom"><span>Can't decide? That's a good problem to have.</span><a href="https://wa.me/6281226470386?text=Halo%20QuickBite%2C%20bantu%20saya%20pilih%20menu%20dong!" target="_blank" rel="noopener noreferrer">Ask us on WhatsApp <span>↗</span></a></div>
+      </div>
+    </section>
+
+    <section class="promotion section-pad" id="promotions">
+      <div class="container promo-inner reveal">
+        <div class="promo-copy">
+          <span class="promo-kicker">A little more joy for less</span>
+          <h2>Special<br><span>Offer!</span></h2>
+          <h3>QuickBite Combo Hemat!</h3>
+          <p>Burger + Ayam Crispy + Kentang + Minuman</p>
+          <div class="promo-price"><span>COMBO FAVORITE</span><strong>Rp35.000</strong></div>
+          <a class="button button-yellow" href="https://wa.me/6281226470386?text=Halo%20QuickBite%2C%20saya%20mau%20pesan%20QuickBite%20Combo%20Hemat%20Rp35.000." target="_blank" rel="noopener noreferrer">Order this combo <span>↗</span></a>
+        </div>
+        <div class="promo-art">
+          <span class="promo-spark spark-one">✳</span><span class="promo-spark spark-two">✦</span>
+          <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=950&q=85" alt="Burger juicy untuk QuickBite Combo Hemat" loading="lazy">
+          <div class="promo-badge"><span>ONLY</span><strong>35K</strong><span>SO GOOD!</span></div>
+          <div class="promo-ribbon">YOUR HAPPY MEAL AWAITS</div>
+        </div>
+        <div class="promo-footnote">*Selama persediaan masih ada. Buruan, ya!</div>
+      </div>
+    </section>
+
+    <section class="blog section-pad" id="blog">
+      <div class="container">
+        <div class="blog-heading reveal"><div><span class="eyebrow"><span class="eyebrow-dot"></span> Stories from our kitchen</span><h2 class="section-title">The good<br class="mobile-break"> <span>stuff.</span></h2></div><p>Little bites of inspiration,<br>straight from QuickBite.</p></div>
+        <div class="blog-grid" id="blog-grid"></div>
+      </div>
+    </section>
+
+    <section class="contact-section section-pad" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info reveal">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> Say hello</span>
+          <h2 class="section-title">Let's talk<br><span>food.</span></h2>
+          <p>Got a question, craving, or just want to say hi? We're all ears.</p>
+          <ul class="contact-list">
+            <li><span>⌖</span><div><small>FIND US</small><strong>Jl. Burger No. 1, Jakarta<br><em>Alamat contoh — silakan ganti</em></strong></div></li>
+            <li><span>♧</span><div><small>GIVE US A CALL</small><a href="tel:+6281226470386">0812-2647-0386</a></div></li>
+            <li><span>✉</span><div><small>DROP US A LINE</small><a href="mailto:hello@quickbite.id">hello@quickbite.id</a></div></li>
+          </ul>
+          <div class="social-links" aria-label="Media sosial"><a href="https://instagram.com" aria-label="Instagram QuickBite" target="_blank" rel="noopener noreferrer">ig</a><a href="https://tiktok.com" aria-label="TikTok QuickBite" target="_blank" rel="noopener noreferrer">tk</a><a href="https://facebook.com" aria-label="Facebook QuickBite" target="_blank" rel="noopener noreferrer">f</a><span>@quickbite.id</span></div>
+        </div>
+        <form class="contact-form reveal" id="contact-form">
+          <div class="form-heading"><h3>Send us a message</h3><span>We usually reply pretty quick ✦</span></div>
+          <label for="contact-name">Your name</label><input id="contact-name" name="name" type="text" placeholder="e.g. Alex Johnson" required minlength="2" autocomplete="name">
+          <label for="contact-email">Email address</label><input id="contact-email" name="email" type="email" placeholder="you@example.com" required autocomplete="email">
+          <label for="contact-subject">Subject</label><input id="contact-subject" name="subject" type="text" placeholder="What's on your mind?" required minlength="3">
+          <label for="contact-message">Your message</label><textarea id="contact-message" name="message" rows="4" placeholder="Tell us everything..." required minlength="10"></textarea>
+          <button class="button button-primary form-submit" type="submit">Send Message <span>↗</span></button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+        <div class="contact-art reveal">
+          <div class="drink-photo"><img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=700&q=85" alt="Minuman segar untuk menemani menu QuickBite" loading="lazy"></div>
+          <span class="art-spark">✦</span><p>Stay Hungry,<br><em>Stay QuickBite!</em></p><span class="art-underline"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-brand"><a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">🍔</span><span class="brand-name">Quick<span>Bite</span></span></a><p>Delicious Food,<br>Happy Moments!</p><span class="footer-slogan">Fast Service. Great Taste. Always.</span></div>
+      <div class="footer-nav-wrap"><span class="footer-label">EXPLORE</span><nav class="footer-nav" aria-label="Navigasi footer"><a href="#home">Home</a><a href="#about">About Us</a><a href="#menu">Menu</a><a href="#promotions">Promotions</a><a href="#blog">Blog</a><a href="#contact">Contact</a></nav></div>
+      <div class="footer-order"><span class="footer-label">HUNGRY ALREADY?</span><a class="footer-whatsapp" href="https://wa.me/6281226470386?text=Halo%20QuickBite%2C%20saya%20ingin%20memesan." target="_blank" rel="noopener noreferrer">Let's get you fed <span>↗</span></a><div class="payments" aria-label="Metode pembayaran"><span>VISA</span><span class="mastercard"><i></i><i></i></span><span class="paypal">Pay<span>Pal</span></span></div></div>
+    </div>
+    <div class="container footer-bottom"><span>© 2026 QuickBite. All good things reserved.</span><span>Made with <b>♥</b> for hungry people.</span><a href="#top">Back to top ↑</a></div>
+  </footer>
+
+  <dialog class="detail-dialog" id="detail-dialog" aria-labelledby="detail-title">
+    <button class="dialog-close" type="button" aria-label="Tutup detail">×</button>
+    <div id="dialog-content"></div>
+  </dialog>
+</body>
+</html>
