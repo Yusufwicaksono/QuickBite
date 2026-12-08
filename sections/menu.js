@@ -21,8 +21,38 @@ const dialog = document.getElementById("detail-dialog");
 const dialogContent = document.getElementById("dialog-content");
 let activeCategory = "All";
 const quantities = new Map(menuItems.map((_, index) => [index, 1]));
-const savedCart = window.localStorage.getItem("quickbite-cart");
-const cart = new Map(savedCart ? JSON.parse(savedCart) : []);
+let cartLoadError = "";
+
+function loadCart() {
+  const savedCart = window.localStorage.getItem("quickbite-cart");
+  if (!savedCart) return new Map();
+
+  let entries;
+  try {
+    entries = JSON.parse(savedCart);
+  } catch {
+    cartLoadError = "Data keranjang sebelumnya tidak dapat dibaca. Silakan tambahkan kembali menu yang diinginkan.";
+    return new Map();
+  }
+
+  const seen = new Set();
+  const isValid = Array.isArray(entries) && entries.every((entry) => {
+    if (!Array.isArray(entry) || entry.length !== 2) return false;
+    const [index, quantity] = entry;
+    if (!Number.isInteger(index) || index < 0 || index >= menuItems.length) return false;
+    if (!Number.isSafeInteger(quantity) || quantity < 1 || seen.has(index)) return false;
+    seen.add(index);
+    return true;
+  });
+
+  if (!isValid) {
+    cartLoadError = "Data keranjang sebelumnya tidak valid. Silakan tambahkan kembali menu yang diinginkan.";
+    return new Map();
+  }
+  return new Map(entries);
+}
+
+const cart = loadCart();
 
 function orderUrl(item, quantity) {
   const message = `Halo QuickBite, saya mau pesan ${item.name} sebanyak ${quantity} (${formatPrice(item.price * quantity)}).`;
@@ -131,11 +161,13 @@ function showProduct(index) {
 function renderCartContents() {
   const entries = [...cart.entries()];
   const total = entries.reduce((sum, [index, quantity]) => sum + menuItems[index].price * quantity, 0);
+  const cartWarning = cartLoadError ? `<p class="cart-warning" role="alert">${cartLoadError}</p>` : "";
   if (entries.length === 0) {
     dialogContent.innerHTML = `
       <div class="cart-content">
         <span class="dialog-category">YOUR QUICKBITE ORDER</span>
         <h2 id="detail-title">Keranjang</h2>
+        ${cartWarning}
         <p class="cart-empty">Keranjang masih kosong. Yuk pilih menu favoritmu!</p>
         <a class="button button-primary cart-continue" href="menu.html">Lihat Menu <span>→</span></a>
       </div>`;
@@ -174,6 +206,7 @@ function renderCartContents() {
   dialogContent.innerHTML = `
     <div class="cart-content">
       <span class="dialog-category">YOUR QUICKBITE ORDER</span>
+      ${cartWarning}
       <h2 id="detail-title">Keranjang <span class="cart-title-count">(${entries.length} menu)</span></h2>
       <div class="cart-items">${rows}</div>
       <div class="cart-subtotal"><span>Total pesanan</span><strong>${formatPrice(total)}</strong></div>

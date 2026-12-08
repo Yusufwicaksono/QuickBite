@@ -32,6 +32,20 @@
 
 .scroll-cue span { width: 29px; height: 1px; background: var(--yellow); }
 
+.home-about-link { margin-top: 21px; }
+
+.home-favorites-grid { margin-top: 34px; }
+
+.home-section-action { display: flex; justify-content: center; margin-top: 30px; }
+
+.home-promo-link { display: inline-flex; gap: 7px; margin: 15px 0 0 14px; color: var(--white); font-size: 11px; font-weight: 800; }
+
+.home-promo-link span { color: var(--yellow); transition: transform .2s ease; }
+
+.home-promo-link:hover span { transform: translateX(4px); }
+
+.home-blog-preview { background: #fff; }
+
 @media (max-width: 760px) {
 .hero { min-height: 650px; min-height: min(690px, calc(100svh - 70px)); background-position: 58% center; }
 }
@@ -70,4 +84,8 @@
 
 @media (max-width: 760px) {
 .scroll-cue { display: none; }
+}
+
+@media (max-width: 760px) {
+.home-promo-link { margin-left: 9px; }
 }

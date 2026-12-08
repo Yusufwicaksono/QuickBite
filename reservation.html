@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Reservasi meja di QuickBite untuk menikmati momen makan bersama.">
+  <meta name="theme-color" content="#c9141e">
+  <title>Reservations — QuickBite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="sections/reservation.css">
+  <link rel="stylesheet" href="sections/footer.css">
+  <script src="site.js" defer></script>
+  <script src="sections/reservation.js" defer></script>
+</head>
+<body>
+  <header class="site-header" id="top"><nav class="navbar container" aria-label="Navigasi utama">
+    <a class="brand" href="index.html" aria-label="QuickBite, ke halaman utama"><span class="brand-mark" aria-hidden="true">🍔</span><span class="brand-name">Quick<span>Bite</span></span></a>
+    <button class="menu-toggle" type="button" aria-label="Buka navigasi" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button>
+    <div class="nav-links" id="primary-nav"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="menu.html">Our Menu</a><a href="promotions.html">Promotions</a><a href="blog.html">Blog</a><a href="contact.html">Contact Us</a><a href="reservation.html" aria-current="page">Reservations</a><a class="cart-button" href="menu.html?cart=1" aria-label="Keranjang, 0 item">🛒 Cart <span class="cart-count" id="cart-count" aria-live="polite">0</span></a><a class="button button-primary nav-order" href="https://wa.me/6281226470386?text=Halo%20QuickBite%2C%20saya%20ingin%20memesan." target="_blank" rel="noopener noreferrer">Order Now <span aria-hidden="true">↗</span></a></div>
+  </nav></header>
+  <main>
+    <section class="reservation-section section-pad" aria-labelledby="reservation-title">
+      <div class="container reservation-layout">
+        <div class="reservation-intro reveal">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> SAVE YOUR SEAT</span>
+          <h1 class="section-title" id="reservation-title">Good food is<br><span>better together.</span></h1>
+          <p>Plan your next delicious moment at QuickBite. Share your preferred date, time, and party size, then send your request to our team on WhatsApp.</p>
+          <div class="reservation-note"><span class="reservation-note-icon" aria-hidden="true">✦</span><div><strong>We'll be ready to welcome you.</strong><span>Your table is confirmed once our team replies to your request.</span></div></div>
+          <a class="reservation-contact" href="tel:+6281226470386">Need help? Call 0812-2647-0386</a>
+        </div>
+        <form class="reservation-form reveal" id="reservation-form">
+          <div class="reservation-form-heading"><span class="eyebrow"><span class="eyebrow-dot"></span> QUICK &amp; EASY</span><h2>Make a reservation</h2><p>Tell us when you'd like to visit.</p></div>
+          <div class="reservation-fields">
+            <div class="reservation-field"><label for="reservation-name">Your name</label><input id="reservation-name" name="name" type="text" placeholder="e.g. Alex Johnson" required minlength="2" autocomplete="name"></div>
+            <div class="reservation-field"><label for="reservation-phone">Phone number</label><input id="reservation-phone" name="phone" type="tel" placeholder="e.g. 0812-3456-7890" required autocomplete="tel"></div>
+            <div class="reservation-field"><label for="reservation-date">Preferred date</label><input id="reservation-date" name="date" type="date" required></div>
+            <div class="reservation-field"><label for="reservation-time">Preferred time</label><input id="reservation-time" name="time" type="time" required></div>
+            <div class="reservation-field reservation-field-full"><label for="reservation-guests">Number of guests</label><select id="reservation-guests" name="guests" required><option value="" disabled selected>Select party size</option><option value="1">1 guest</option><option value="2">2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option><option value="5">5 guests</option><option value="6">6 guests</option><option value="7">7 guests</option><option value="8">8 guests</option><option value="More than 8">More than 8 guests</option></select></div>
+            <div class="reservation-field reservation-field-full"><label for="reservation-notes">Special requests <span>(optional)</span></label><textarea id="reservation-notes" name="notes" rows="3" placeholder="Anything you'd like us to know?"></textarea></div>
+          </div>
+          <button class="button button-primary reservation-submit" type="submit">Continue to WhatsApp <span aria-hidden="true">↗</span></button>
+          <p class="reservation-status" id="reservation-status" role="status" aria-live="polite"></p>
+          <a class="button reservation-whatsapp" id="reservation-whatsapp" href="#" target="_blank" rel="noopener noreferrer" hidden>Open WhatsApp to send your request <span aria-hidden="true">↗</span></a>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-main reveal">
+    <div class="footer-brand"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">🍔</span><span class="brand-name">Quick<span>Bite</span></span></a><p>Delicious Food,<br>Happy Moments!</p><span class="footer-slogan">Fast Service. Great Taste. Always.</span></div>
+    <div class="footer-nav-wrap"><span class="footer-label">EXPLORE</span><nav class="footer-nav" aria-label="Navigasi footer"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="menu.html">Our Menu</a><a href="promotions.html">Promotions</a><a href="blog.html">Blog</a><a href="contact.html">Contact Us</a><a href="reservation.html">Reservations</a></nav></div>
+    <div class="footer-order"><span class="footer-label">HUNGRY ALREADY?</span><a class="footer-whatsapp" href="https://wa.me/6281226470386?text=Halo%20QuickBite%2C%20saya%20ingin%20memesan." target="_blank" rel="noopener noreferrer">Let's get you fed <span>↗</span></a><div class="payments" aria-label="Metode pembayaran"><span>VISA</span><span class="mastercard"><i></i><i></i></span><span class="paypal">Pay<span>Pal</span></span></div></div>
+  </div><div class="container footer-bottom"><span>© 2026 QuickBite. All good things reserved.</span><span>Made with <b>♥</b> for hungry people.</span><a href="index.html">Back to home ↑</a></div></footer>
+  <dialog class="detail-dialog" id="detail-dialog" aria-labelledby="detail-title"><button class="dialog-close" type="button" aria-label="Tutup detail">×</button><div id="dialog-content"></div></dialog>
+</body>
+</html>
