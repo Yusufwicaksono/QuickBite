@@ -1,0 +1,66 @@
+.video-promotion {
+  color: var(--ink);
+  background: var(--cream);
+}
+
+.video-promotion-heading {
+  max-width: 760px;
+  margin: 0 auto 34px;
+  text-align: center;
+}
+
+.video-promotion-heading .section-title {
+  margin: 16px 0 12px;
+}
+
+.video-promotion-heading h3 {
+  margin: 0 0 12px;
+  color: var(--red);
+  font: 700 clamp(20px, 2.4vw, 27px)/1.2 var(--font-display);
+}
+
+.video-promotion-heading p {
+  max-width: 660px;
+  margin: 0 auto;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.video-promotion-frame {
+  width: min(100%, 1000px);
+  margin-inline: auto;
+  padding: 9px;
+  overflow: hidden;
+  border: 1px solid rgba(23, 22, 21, .08);
+  border-radius: 20px;
+  background: var(--white);
+  box-shadow: 0 24px 60px rgba(37, 22, 12, .16), 0 4px 14px rgba(201, 20, 30, .08);
+}
+
+.video-promotion-frame video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  background: var(--ink);
+}
+
+@media (max-width: 760px) {
+  .video-promotion-heading {
+    margin-bottom: 25px;
+  }
+
+  .video-promotion-heading p {
+    font-size: 12px;
+  }
+
+  .video-promotion-frame {
+    padding: 5px;
+    border-radius: 14px;
+  }
+
+  .video-promotion-frame video {
+    border-radius: 9px;
+  }
+}

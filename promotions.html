@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="sections/promotions.css">
+  <link rel="stylesheet" href="sections/video-promotion.css">
   <link rel="stylesheet" href="sections/footer.css">
   <script src="site.js" defer></script>
   <script src="sections/promotions.js" defer></script>
@@ -21,11 +22,29 @@
     <button class="menu-toggle" type="button" aria-label="Buka navigasi" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button>
     <div class="nav-links" id="primary-nav"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="menu.html">Our Menu</a><a href="promotions.html" aria-current="page">Promotions</a><a href="blog.html">Blog</a><a href="contact.html">Contact Us</a><a class="cart-button" href="menu.html?cart=1" aria-label="Keranjang, 0 item">🛒 Cart <span class="cart-count" id="cart-count" aria-live="polite">0</span></a><a class="button button-primary nav-order" href="https://wa.me/6281226470386?text=Halo%20QuickBite%2C%20saya%20ingin%20memesan." target="_blank" rel="noopener noreferrer">Order Now <span aria-hidden="true">↗</span></a></div>
   </nav></header>
-  <main><section class="promotion section-pad" id="promotions"><div class="container promo-inner reveal">
-    <div class="promo-copy"><span class="promo-kicker">A little more joy for less</span><h1 class="sr-only">Promotions</h1><h2>Special<br><span>Offer!</span></h2><h3>QuickBite Combo Hemat!</h3><p>Burger + Ayam Crispy + Kentang + Minuman</p><div class="promo-price"><span>COMBO FAVORITE</span><strong>Rp35.000</strong></div><a class="button button-yellow" href="https://wa.me/6281226470386?text=Halo%20QuickBite%2C%20saya%20mau%20pesan%20QuickBite%20Combo%20Hemat%20Rp35.000." target="_blank" rel="noopener noreferrer">Order this combo <span>↗</span></a></div>
-    <div class="promo-art"><span class="promo-spark spark-one">✳</span><span class="promo-spark spark-two">✦</span><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=950&q=85" alt="Burger juicy untuk QuickBite Combo Hemat" loading="lazy"><div class="promo-badge"><span>ONLY</span><strong>35K</strong><span>SO GOOD!</span></div><div class="promo-ribbon">YOUR HAPPY MEAL AWAITS</div></div>
-    <div class="promo-footnote">*Selama persediaan masih ada. Buruan, ya!</div>
-  </div></section></main>
+  <main>
+    <section class="promotion section-pad" id="promotions"><div class="container promo-inner reveal">
+      <div class="promo-copy"><span class="promo-kicker">A little more joy for less</span><h1 class="sr-only">Promotions</h1><h2>Special<br><span>Offer!</span></h2><h3>QuickBite Combo Hemat!</h3><p>Burger + Ayam Crispy + Kentang + Minuman</p><div class="promo-price"><span>COMBO FAVORITE</span><strong>Rp35.000</strong></div><a class="button button-yellow" href="https://wa.me/6281226470386?text=Halo%20QuickBite%2C%20saya%20mau%20pesan%20QuickBite%20Combo%20Hemat%20Rp35.000." target="_blank" rel="noopener noreferrer">Order this combo <span>↗</span></a></div>
+      <div class="promo-art"><span class="promo-spark spark-one">✳</span><span class="promo-spark spark-two">✦</span><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=950&q=85" alt="Burger juicy untuk QuickBite Combo Hemat" loading="lazy"><div class="promo-badge"><span>ONLY</span><strong>35K</strong><span>SO GOOD!</span></div><div class="promo-ribbon">YOUR HAPPY MEAL AWAITS</div></div>
+      <div class="promo-footnote">*Selama persediaan masih ada. Buruan, ya!</div>
+    </div></section>
+    <section class="video-promotion section-pad" aria-labelledby="video-promotion-title">
+      <div class="container">
+        <div class="video-promotion-heading reveal">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> OUR STORY IN MOTION</span>
+          <h2 class="section-title" id="video-promotion-title">DISCOVER QUICKBITE</h2>
+          <h3>Delicious Moments, Every Bite.</h3>
+          <p>Explore the taste of happiness with QuickBite. Discover our delicious menu, exciting promotions, and unforgettable food experiences.</p>
+        </div>
+        <div class="video-promotion-frame reveal">
+          <video controls preload="metadata" playsinline aria-label="Video promosi resmi QuickBite">
+            <source src="image/vidio/QuickBitepromotion.mp4" type="video/mp4">
+            Browser Anda tidak mendukung pemutar video HTML5.
+          </video>
+        </div>
+      </div>
+    </section>
+  </main>
   <footer class="site-footer"><div class="container footer-main reveal">
     <div class="footer-brand"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">🍔</span><span class="brand-name">Quick<span>Bite</span></span></a><p>Delicious Food,<br>Happy Moments!</p><span class="footer-slogan">Fast Service. Great Taste. Always.</span></div>
     <div class="footer-nav-wrap"><span class="footer-label">EXPLORE</span><nav class="footer-nav" aria-label="Navigasi footer"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="menu.html">Our Menu</a><a href="promotions.html">Promotions</a><a href="blog.html">Blog</a><a href="contact.html">Contact Us</a></nav></div>
