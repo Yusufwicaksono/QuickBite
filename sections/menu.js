@@ -1,5 +1,4 @@
 "use strict";
-
 const ORDER_URL = "https://wa.me/6281226470386?text=";
 const menuItems = [
   { name: "Classic Beef Burger", price: 20000, category: "Burger", image: "photo-1568901346375-23c9450c58cd", description: "Beef patty juicy, sayuran segar, dan saus khas QuickBite dalam roti lembut bertabur wijen.", tag: "Best seller" },
@@ -14,44 +13,7 @@ const menuItems = [
   { name: "Fresh Orange Juice", price: 12000, category: "Drinks", image: "photo-1600271886742-f049cd451bba", description: "Minuman jeruk segar dengan rasa citrus yang ringan, cocok menemani menu favoritmu.", tag: "Fresh" }
 ];
 
-const articles = [
-  {
-    title: "Rahasia Kentang Goreng Crispy",
-    category: "Kitchen secrets",
-    image: "photo-1573080496219-bb080dd4f877",
-    summary: "Tips sederhana membuat kentang goreng yang renyah di luar dan lembut di dalam.",
-    body: [
-      "Kentang goreng yang pas punya dua kejutan: bagian luar yang renyah dan bagian dalam yang lembut. Rahasianya dimulai dari memilih kentang yang tepat dan memotongnya dengan ukuran seragam agar matang merata.",
-      "Sebelum digoreng, bilas potongan kentang untuk mengurangi pati di permukaannya, lalu keringkan sampai benar-benar tidak basah. Goreng dalam minyak panas dengan porsi kecil supaya suhu minyak tetap stabil.",
-      "Terakhir, bumbui selagi masih hangat. Di QuickBite, kami menyajikannya fresh agar setiap gigitan tetap renyah dan penuh rasa."
-    ]
-  },
-  {
-    title: "Burger Lezat untuk Semua",
-    category: "Food & friends",
-    image: "photo-1568901346375-23c9450c58cd",
-    summary: "Kenapa burger selalu jadi pilihan seru untuk kumpul dan merayakan momen kecil.",
-    body: [
-      "Burger punya cara sederhana untuk membuat semua orang tersenyum. Roti lembut, isian gurih, sayuran segar, dan saus favorit bisa dirangkai jadi gigitan yang terasa personal.",
-      "Kuncinya adalah keseimbangan: patty yang juicy, topping yang segar, dan roti yang nyaman digenggam. Kamu bisa memilih klasik atau menambahkan keju untuk sentuhan creamy.",
-      "Nikmati bersama teman, keluarga, atau sebagai hadiah kecil untuk diri sendiri. Momen biasa pun jadi terasa lebih spesial."
-    ]
-  },
-  {
-    title: "Manfaat Ayam untuk Tubuh",
-    category: "Good to know",
-    image: "photo-1626082927389-6cd097cdc6ec",
-    summary: "Yuk kenali kandungan protein ayam sebagai bagian dari menu yang seimbang.",
-    body: [
-      "Ayam merupakan sumber protein yang banyak disukai dan mudah dipadukan ke dalam beragam hidangan. Protein membantu memenuhi kebutuhan nutrisi harian sebagai bagian dari pola makan yang seimbang.",
-      "Cara pengolahan dan ukuran porsi ikut menentukan pilihan menu. Nikmati ayam bersama sayuran atau sumber serat lainnya agar hidangan terasa lebih lengkap.",
-      "Yang paling penting, pilih makanan yang kamu sukai dan nikmati dengan mindful. Makan enak memang paling seru saat jadi bagian dari momen bahagia."
-    ]
-  }
-];
-
 const formatPrice = (price) => `Rp${price.toLocaleString("id-ID")}`;
-const imageUrl = (id, width = 620) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=82`;
 const menuGrid = document.getElementById("menu-grid");
 const searchInput = document.getElementById("menu-search");
 const noResults = document.getElementById("no-results");
@@ -59,7 +21,8 @@ const dialog = document.getElementById("detail-dialog");
 const dialogContent = document.getElementById("dialog-content");
 let activeCategory = "All";
 const quantities = new Map(menuItems.map((_, index) => [index, 1]));
-const cart = new Map();
+const savedCart = window.localStorage.getItem("quickbite-cart");
+const cart = new Map(savedCart ? JSON.parse(savedCart) : []);
 
 function orderUrl(item, quantity) {
   const message = `Halo QuickBite, saya mau pesan ${item.name} sebanyak ${quantity} (${formatPrice(item.price * quantity)}).`;
@@ -81,6 +44,8 @@ function updateCartCount() {
   const badge = document.getElementById("cart-count");
   badge.textContent = String(count);
   document.getElementById("open-cart").setAttribute("aria-label", `Keranjang, ${count} item`);
+  window.localStorage.setItem("quickbite-cart", JSON.stringify([...cart.entries()]));
+  window.localStorage.setItem("quickbite-cart-count", String(count));
 }
 
 function addToCart(index, button) {
@@ -144,14 +109,6 @@ function renderMenu() {
   allCount.textContent = "4";
 }
 
-function openDialog(content, extraClass = "") {
-  dialogContent.innerHTML = content;
-  dialog.classList.toggle("article-dialog", extraClass === "article");
-  dialog.classList.toggle("cart-dialog", extraClass === "cart");
-  dialog.showModal();
-  document.body.classList.add("dialog-open");
-}
-
 function showProduct(index) {
   const item = menuItems[index];
   if (!item) return;
@@ -180,7 +137,7 @@ function renderCartContents() {
         <span class="dialog-category">YOUR QUICKBITE ORDER</span>
         <h2 id="detail-title">Keranjang</h2>
         <p class="cart-empty">Keranjang masih kosong. Yuk pilih menu favoritmu!</p>
-        <a class="button button-primary cart-continue" href="#menu">Lihat Menu <span>→</span></a>
+        <a class="button button-primary cart-continue" href="menu.html">Lihat Menu <span>→</span></a>
       </div>`;
     return;
   }
@@ -249,34 +206,6 @@ function changeQuantity(index, change) {
   if (orderButton) orderButton.href = orderUrl(item, quantity);
 }
 
-function renderArticles() {
-  document.getElementById("blog-grid").innerHTML = articles.map((article, index) => `
-    <article class="blog-card reveal">
-      <a href="#blog" class="blog-image" data-article="${index}" aria-label="Baca artikel ${article.title}">
-        <img src="${imageUrl(article.image, 850)}" alt="${article.title}" loading="lazy">
-      </a>
-      <div class="blog-card-content">
-        <span class="blog-meta">${article.category} <span>· 3 min read</span></span>
-        <h3>${article.title}</h3>
-        <p>${article.summary}</p>
-        <button class="read-more" type="button" data-article="${index}">Read More <span>→</span></button>
-      </div>
-    </article>`).join("");
-  observeReveals();
-}
-
-function showArticle(index) {
-  const article = articles[index];
-  if (!article) return;
-  openDialog(`
-    <img class="dialog-image" src="${imageUrl(article.image, 1100)}" alt="${article.title}">
-    <article class="dialog-body article-body">
-      <span class="dialog-category">${article.category} · 3 min read</span>
-      <h2 id="detail-title">${article.title}</h2>
-      ${article.body.map((paragraph) => `<p>${paragraph}</p>`).join("")}
-    </article>`, "article");
-}
-
 document.querySelector(".filter-list").addEventListener("click", (event) => {
   const button = event.target.closest("[data-category]");
   if (!button) return;
@@ -304,13 +233,6 @@ dialogContent.addEventListener("click", (event) => {
     changeQuantity(Number(quantityButton.dataset.quantityIndex), Number(quantityButton.dataset.quantityAction));
   }
 });
-document.getElementById("blog-grid").addEventListener("click", (event) => {
-  const trigger = event.target.closest("[data-article]");
-  if (!trigger) return;
-  event.preventDefault();
-  showArticle(Number(trigger.dataset.article));
-});
-
 menuGrid.addEventListener("click", (event) => {
   const addButton = event.target.closest("[data-add-to-cart]");
   if (addButton) addToCart(Number(addButton.dataset.addToCart), addButton);
@@ -342,78 +264,7 @@ document.getElementById("open-cart").addEventListener("click", () => {
   navLinks.classList.remove("is-open");
   menuToggle.setAttribute("aria-expanded", "false");
 });
-dialogContent.addEventListener("click", (event) => {
-  if (event.target.closest(".cart-continue")) {
-    event.preventDefault();
-    dialog.close();
-    document.getElementById("menu").scrollIntoView({ behavior: "smooth" });
-  }
-});
-
-document.querySelector(".dialog-close").addEventListener("click", () => dialog.close());
-dialog.addEventListener("click", (event) => {
-  if (event.target === dialog) dialog.close();
-});
-dialog.addEventListener("close", () => {
-  document.body.classList.remove("dialog-open");
-  dialog.classList.remove("article-dialog");
-  dialog.classList.remove("cart-dialog");
-});
-
-const menuToggle = document.querySelector(".menu-toggle");
-const navLinks = document.querySelector(".nav-links");
-menuToggle.addEventListener("click", () => {
-  const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
-  menuToggle.setAttribute("aria-expanded", String(!isExpanded));
-  menuToggle.setAttribute("aria-label", isExpanded ? "Buka navigasi" : "Tutup navigasi");
-  navLinks.classList.toggle("is-open", !isExpanded);
-});
-navLinks.addEventListener("click", (event) => {
-  if (event.target.closest("a")) {
-    navLinks.classList.remove("is-open");
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.setAttribute("aria-label", "Buka navigasi");
-  }
-});
-
-document.getElementById("contact-form").addEventListener("submit", (event) => {
-  event.preventDefault();
-  const form = event.currentTarget;
-  const status = document.getElementById("form-status");
-  status.classList.remove("is-error");
-  if (!form.reportValidity()) return;
-
-  const formData = new FormData(form);
-  const message = [
-    "Halo QuickBite! Saya ingin menghubungi tim.",
-    `Nama: ${formData.get("name")}`,
-    `Email: ${formData.get("email")}`,
-    `Subject: ${formData.get("subject")}`,
-    `Pesan: ${formData.get("message")}`
-  ].join("\n");
-  status.textContent = "Pesan siap dikirim. WhatsApp akan terbuka untuk melanjutkan.";
-  window.open(`${ORDER_URL}${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
-});
-
-let revealObserver;
-function observeReveals() {
-  if (!("IntersectionObserver" in window)) {
-    document.querySelectorAll(".reveal").forEach((element) => element.classList.add("is-visible"));
-    return;
-  }
-  if (!revealObserver) {
-    revealObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-  }
-  document.querySelectorAll(".reveal:not(.is-visible)").forEach((element) => revealObserver.observe(element));
-}
-
 renderMenu();
-renderArticles();
-observeReveals();
+observeReveals("#menu");
+updateCartCount();
+if (new URLSearchParams(window.location.search).get("cart") === "1") showCart();

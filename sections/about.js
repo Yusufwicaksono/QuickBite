@@ -1,0 +1,2 @@
+"use strict";
+observeReveals("#about");
