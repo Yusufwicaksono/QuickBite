@@ -36,13 +36,17 @@
 
 .contact-form label { margin: 0 0 6px; color: #676159; font-size: 9px; font-weight: 700; }
 
-.contact-form input, .contact-form textarea { width: 100%; margin-bottom: 13px; padding: 11px 12px; border: 1px solid #e9e1d6; border-radius: 6px; outline: none; color: var(--ink); background: var(--white); font-size: 11px; resize: vertical; transition: border-color .2s ease, box-shadow .2s ease; }
+.contact-form input, .contact-form select, .contact-form textarea { width: 100%; margin-bottom: 13px; padding: 11px 12px; border: 1px solid #e9e1d6; border-radius: 6px; outline: none; color: var(--ink); background: var(--white); font: inherit; font-size: 11px; resize: vertical; transition: border-color .2s ease, box-shadow .2s ease; }
 
-.contact-form input:focus, .contact-form textarea:focus { border-color: var(--red); box-shadow: 0 0 0 3px #c9141e18; }
+.contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus { border-color: var(--red); box-shadow: 0 0 0 3px #c9141e18; }
 
-.contact-form input::placeholder, .contact-form textarea::placeholder { color: #b6afa4; }
+.contact-form input::placeholder, .contact-form textarea::placeholder, .contact-form select:invalid { color: #b6afa4; }
 
 .form-submit { width: 100%; min-height: 43px; border: 0; }
+
+.whatsapp-icon { width: 15px; height: 15px; margin-right: 5px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; vertical-align: -3px; }
+
+.whatsapp-note { margin: 9px 0 0; color: var(--muted); font-size: 9px; line-height: 1.5; text-align: center; }
 
 .form-status { min-height: 15px; margin: 9px 0 0; color: #287044; font-size: 10px; line-height: 1.5; }
 
