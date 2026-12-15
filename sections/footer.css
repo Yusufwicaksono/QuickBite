@@ -24,17 +24,9 @@
 
 .payments { display: flex; align-items: center; gap: 19px; margin-top: 20px; }
 
-.payments > span:first-child { color: white; font: italic 800 16px var(--font-display); }
+.payments .shopeepay-logo { color: #ee4d2d; font-size: 13px; }
 
-.mastercard { display: flex; }
-
-.mastercard i { width: 20px; height: 20px; border-radius: 50%; background: #e83a37; }
-
-.mastercard i + i { margin-left: -7px; background: #f6a623d9; }
-
-.paypal { color: white; font: italic 800 14px var(--font-display); }
-
-.paypal span { color: #72a8e8; }
+.payments .shopeepay-mark { width: 20px; height: 20px; border-radius: 6px; font-size: 11px; }
 
 .footer-bottom { display: flex; align-items: center; justify-content: space-between; min-height: 53px; border-top: 1px solid #35322f; color: #918b84; font-size: 9px; }
 
