@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Hubungi QuickBite melalui telepon, email, atau formulir kontak.">
+  <meta name="description" content="Hubungi QuickBite Customer Support untuk pertanyaan, saran, dan keluhan.">
   <meta name="theme-color" content="#c9141e">
   <title>Contact Us — QuickBite</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="sections/contact.css">
   <link rel="stylesheet" href="sections/footer.css">
   <script src="site.js" defer></script>
+  <script src="sections/menu-data.js" defer></script>
   <script src="sections/contact.js" defer></script>
 </head>
 <body>
@@ -22,79 +23,90 @@
     <div class="nav-links" id="primary-nav"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="menu.html">Our Menu</a><a href="promotions.html">Promotions</a><a href="blog.html">Blog</a><a href="contact.html" aria-current="page">Contact Us</a><a href="reservation.html">Reservations</a><a class="cart-button" href="menu.html?cart=1" aria-label="Keranjang, 0 item">🛒 Cart <span class="cart-count" id="cart-count" aria-live="polite">0</span></a><a class="button button-primary nav-order" href="https://wa.me/6281226470386?text=Halo%20QuickBite%2C%20saya%20ingin%20memesan." target="_blank" rel="noopener noreferrer">Order Now <span aria-hidden="true">↗</span></a></div>
   </nav></header>
   <main>
-    <section class="complaint-categories section-pad" id="complaint-categories" aria-labelledby="complaint-categories-title">
-      <div class="container">
-        <div class="complaint-categories-heading reveal">
-          <span class="eyebrow"><span class="eyebrow-dot"></span> HERE TO HELP</span>
-          <h2 class="section-title" id="complaint-categories-title">WHAT CAN WE HELP YOU WITH?</h2>
-          <p>Choose a category that best describes your experience with QuickBite.</p>
-        </div>
-        <div class="complaint-category-grid" aria-label="Complaint categories">
-          <button class="complaint-category-card reveal" type="button" data-category="Food Quality Complaint" aria-pressed="false">
-            <img src="images/complaints/food-quality.jpg" alt="Burger QuickBite sebagai ilustrasi keluhan kualitas makanan" loading="lazy">
-            <span class="complaint-category-copy"><strong>Food Quality Complaint</strong><span>Report concerns about food freshness and quality.</span></span>
-          </button>
-          <button class="complaint-category-card reveal" type="button" data-category="Wrong Order" aria-pressed="false">
-            <img src="images/complaints/wrong-order.jpg" alt="Burger dan kentang sebagai ilustrasi pesanan yang tidak sesuai" loading="lazy">
-            <span class="complaint-category-copy"><strong>Wrong Order</strong><span>Received a different item from what you ordered.</span></span>
-          </button>
-          <button class="complaint-category-card reveal" type="button" data-category="Missing Items" aria-pressed="false">
-            <img src="images/complaints/missing-items.jpg" alt="Hidangan restoran sebagai ilustrasi item pesanan yang kurang" loading="lazy">
-            <span class="complaint-category-copy"><strong>Missing Items</strong><span>Report missing food or drinks from your order.</span></span>
-          </button>
-          <button class="complaint-category-card reveal" type="button" data-category="Late Delivery" aria-pressed="false">
-            <img src="images/complaints/late-delivery.jpg" alt="Kurir membawa tas makanan saat mengantar pesanan" loading="lazy">
-            <span class="complaint-category-copy"><strong>Late Delivery</strong><span>Tell us about delayed food deliveries.</span></span>
-          </button>
-          <button class="complaint-category-card reveal" type="button" data-category="Poor Customer Service" aria-pressed="false">
-            <img src="images/complaints/poor-service.jpg" alt="Interaksi pelanggan dan staf di konter restoran" loading="lazy">
-            <span class="complaint-category-copy"><strong>Poor Customer Service</strong><span>Share your experience with our customer service.</span></span>
-          </button>
-          <button class="complaint-category-card reveal" type="button" data-category="Restaurant Cleanliness" aria-pressed="false">
-            <img src="images/complaints/restaurant-cleanliness.jpg" alt="Area meja makan di dalam restoran" loading="lazy">
-            <span class="complaint-category-copy"><strong>Restaurant Cleanliness</strong><span>Report cleanliness concerns at our restaurant.</span></span>
-          </button>
-          <button class="complaint-category-card reveal" type="button" data-category="Payment Issues" aria-pressed="false">
-            <img src="images/complaints/payment-issues.jpg" alt="Pelanggan melakukan pembayaran di konter" loading="lazy">
-            <span class="complaint-category-copy"><strong>Payment Issues</strong><span>Report problems related to payment or billing.</span></span>
-          </button>
-          <button class="complaint-category-card reveal" type="button" data-category="Compliments & Suggestions" aria-pressed="false">
-            <img src="images/complaints/compliments-suggestions.jpg" alt="Pelanggan menikmati makanan bersama di restoran" loading="lazy">
-            <span class="complaint-category-copy"><strong>Compliments &amp; Suggestions</strong><span>Share your compliments, feedback, and suggestions.</span></span>
-          </button>
-        </div>
+    <section class="support-section" id="contact">
+      <div class="container support-container">
+        <header class="support-hero">
+          <span class="support-badge">QUICKBITE CUSTOMER SERVICE</span>
+          <h1>Customer Complaint &amp; Support Center</h1>
+          <p>Every customer experience matters. Tell us about your experience and let QuickBite make it better.</p>
+          <div class="review-note"><span aria-hidden="true">✦</span> Every report will be reviewed by the QuickBite team.</div>
+        </header>
+
+        <form class="support-form" id="contact-form" novalidate>
+          <section class="form-section topic-section" aria-labelledby="topic-heading">
+            <div class="form-section-heading"><span class="step-number">01</span><div><h2 id="topic-heading">Choose a service topic</h2><p>Select the topic that best describes what you need.</p></div></div>
+            <div class="topic-tabs" role="tablist" aria-label="Service topics">
+              <button type="button" class="topic-tab is-active" role="tab" aria-selected="true" data-topic="Restaurant Complaint">Restaurant Complaint</button>
+              <button type="button" class="topic-tab" role="tab" aria-selected="false" data-topic="Ask About Menu">Ask About Menu</button>
+              <button type="button" class="topic-tab" role="tab" aria-selected="false" data-topic="Service Suggestions">Service Suggestions</button>
+              <button type="button" class="topic-tab" role="tab" aria-selected="false" data-topic="Order &amp; Delivery">Order &amp; Delivery</button>
+            </div>
+            <p class="topic-description" id="topic-description" aria-live="polite">Tell us what happened at the restaurant or with your meal.</p>
+            <input type="hidden" name="topic" value="Restaurant Complaint">
+          </section>
+
+          <section class="form-section products-section" id="products-section" aria-labelledby="products-heading">
+            <div class="form-section-heading"><span class="step-number">1</span><div><h2 id="products-heading">Select Products You Want to Complain About</h2><p>You can select more than one product.</p></div></div>
+            <div class="product-toolbar"><div class="product-filters" role="group" aria-label="Filter menu products">
+              <button type="button" class="product-filter is-active" data-filter="All" aria-pressed="true">All Menu</button>
+              <button type="button" class="product-filter" data-filter="Burgers" aria-pressed="false">Burgers</button>
+              <button type="button" class="product-filter" data-filter="Fried Chicken" aria-pressed="false">Fried Chicken</button>
+              <button type="button" class="product-filter" data-filter="Snacks" aria-pressed="false">Snacks</button>
+              <button type="button" class="product-filter" data-filter="Beverages" aria-pressed="false">Beverages</button>
+              <button type="button" class="product-filter" data-filter="Combo Meals" aria-pressed="false">Combo Meals</button>
+            </div><span class="selection-count" id="selection-count" aria-live="polite">0 products selected</span></div>
+            <div class="product-grid" id="product-grid" aria-live="polite"></div>
+            <div class="selected-products"><div><strong>Selected products</strong><p id="selected-product-names">No products selected yet.</p></div><button type="button" class="clear-selection" id="clear-selection">Clear Selection</button></div>
+          </section>
+
+          <section class="form-section category-section" aria-labelledby="category-heading">
+            <div class="form-section-heading"><span class="step-number">2</span><div><h2 id="category-heading">Select Complaint Category</h2><p>Choose a category, then select the most relevant detail.</p></div></div>
+            <div class="complaint-category-grid" id="complaint-category-grid" role="group" aria-label="Complaint categories"></div>
+            <div class="subcategory-wrap" id="subcategory-wrap" hidden><label for="subcategory">What specifically happened?</label><select id="subcategory" name="subcategory" required><option value="">Select a detail</option></select></div>
+          </section>
+
+          <section class="form-section details-section" aria-labelledby="details-heading">
+            <div class="form-section-heading"><span class="step-number">3</span><div><h2 id="details-heading">Tell Us More About Your Experience</h2><p>Our customer service team will use these details to follow up.</p></div></div>
+            <div class="field-grid">
+              <div class="field"><label for="contact-name">Customer Name <span>*</span></label><input id="contact-name" name="name" type="text" placeholder="Your full name" required autocomplete="name"></div>
+              <div class="field"><label for="contact-email">Email Address <span>*</span></label><input id="contact-email" name="email" type="email" placeholder="you@example.com" required autocomplete="email"></div>
+              <div class="field"><label for="contact-phone">Phone Number <span>*</span></label><input id="contact-phone" name="phone" type="tel" placeholder="e.g. 0812 3456 7890" required autocomplete="tel"></div>
+              <div class="field"><label for="contact-order">Order ID <small>(Optional)</small></label><input id="contact-order" name="orderId" type="text" placeholder="Enter your order ID"></div>
+              <div class="field"><label for="contact-date">Date of Incident <span>*</span></label><input id="contact-date" name="incidentDate" type="date" required></div>
+              <div class="field field-full"><label for="contact-message">Complaint Details <span>*</span></label><textarea id="contact-message" name="message" rows="5" placeholder="Please describe your experience in detail so our team can help you better..." required></textarea></div>
+              <div class="field field-full"><label for="evidence-photos">Photo Evidence <small>(Optional, up to 3 photos)</small></label><input id="evidence-photos" name="photos" type="file" accept="image/*" multiple><p class="field-hint">Add photos of the food, order, restaurant, or transaction if helpful.</p><div class="photo-preview-grid" id="photo-previews"></div></div>
+            </div>
+          </section>
+
+          <section class="form-section resolution-section" aria-labelledby="resolution-heading">
+            <div class="form-section-heading"><span class="step-number">4</span><div><h2 id="resolution-heading">Preferred Resolution</h2><p>Let us know how you would like us to help.</p></div></div>
+            <div class="resolution-options" role="group" aria-label="Preferred resolution">
+              <button type="button" class="resolution-option" aria-pressed="false" data-resolution="Replace My Order">Replace My Order</button>
+              <button type="button" class="resolution-option" aria-pressed="false" data-resolution="Refund Request">Refund Request</button>
+              <button type="button" class="resolution-option" aria-pressed="false" data-resolution="Contact Me">Contact Me</button>
+              <button type="button" class="resolution-option" aria-pressed="false" data-resolution="Other Resolution">Other Resolution</button>
+            </div>
+            <input type="hidden" name="resolution" value="">
+          </section>
+
+          <div class="submit-area">
+            <button class="button button-primary submit-complaint" type="submit">SUBMIT COMPLAINT <span aria-hidden="true">↗</span></button>
+            <p class="whatsapp-note">Your report is not stored permanently. WhatsApp opens with a prepared message; review it and tap Send to submit.</p>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </div>
+          <section class="ticket-panel" id="ticket-panel" aria-live="polite" hidden>
+            <div class="ticket-mark" aria-hidden="true">✓</div><div><span class="ticket-label">YOUR COMPLAINT REFERENCE</span><h2 id="ticket-number"></h2><p>This reference is generated in your browser and is not saved as a permanent ticket. Continue to WhatsApp to send your report.</p>
+            <p class="attachment-reminder" id="attachment-reminder" hidden>Your photos are not attached automatically by WhatsApp Click to Chat. After WhatsApp opens, attach the selected photos manually before sending.</p>
+            <a class="button button-primary whatsapp-continue" id="whatsapp-continue" href="#" target="_blank" rel="noopener noreferrer">Continue to WhatsApp <span aria-hidden="true">↗</span></a></div>
+          </section>
+        </form>
+
+        <aside class="contact-info support-contact">
+          <h2>Need to speak with us?</h2><p>Our team is here to help with your QuickBite experience.</p>
+          <ul class="contact-list"><li><span aria-hidden="true">⌖</span><div><small>FIND US</small><strong>Jl. Burger No. 1, Jakarta<br><em>Alamat contoh — silakan ganti</em></strong></div></li><li><span aria-hidden="true">♧</span><div><small>GIVE US A CALL</small><a href="tel:+6281226470386">0812-2647-0386</a></div></li><li><span aria-hidden="true">✉</span><div><small>DROP US A LINE</small><a href="mailto:hello@quickbite.id">hello@quickbite.id</a></div></li></ul>
+        </aside>
       </div>
     </section>
-    <section class="contact-section section-pad" id="contact"><div class="container contact-grid">
-    <div class="contact-info reveal"><span class="eyebrow"><span class="eyebrow-dot"></span> Say hello</span><h1 class="section-title">Let's talk<br><span>food.</span></h1><p>Got a question, craving, or just want to say hi? We're all ears.</p>
-      <ul class="contact-list"><li><span>⌖</span><div><small>FIND US</small><strong>Jl. Burger No. 1, Jakarta<br><em>Alamat contoh — silakan ganti</em></strong></div></li><li><span>♧</span><div><small>GIVE US A CALL</small><a href="tel:+6281226470386">0812-2647-0386</a></div></li><li><span>✉</span><div><small>DROP US A LINE</small><a href="mailto:hello@quickbite.id">hello@quickbite.id</a></div></li></ul>
-      <div class="social-links" aria-label="Media sosial"><a href="https://instagram.com" aria-label="Instagram QuickBite" target="_blank" rel="noopener noreferrer">ig</a><a href="https://tiktok.com" aria-label="TikTok QuickBite" target="_blank" rel="noopener noreferrer">tk</a><a href="https://facebook.com" aria-label="Facebook QuickBite" target="_blank" rel="noopener noreferrer">f</a><span>@quickbite.id</span></div>
-    </div>
-    <form class="contact-form reveal" id="contact-form"><div class="form-heading"><h3>Send us a message</h3><span>We usually reply pretty quick ✦</span></div>
-      <label for="contact-name">Full Name</label><input id="contact-name" name="name" type="text" placeholder="e.g. Alex Johnson" required autocomplete="name">
-      <label for="contact-email">Email address</label><input id="contact-email" name="email" type="email" placeholder="you@example.com" required autocomplete="email">
-      <label for="contact-subject">Subject / Complaint Category</label><select id="contact-subject" name="subject" required>
-        <option value="" selected disabled>Select a subject</option>
-        <option>Food Quality Complaint</option>
-        <option>Food Taste or Temperature</option>
-        <option>Wrong Order</option>
-        <option>Missing Items</option>
-        <option>Late Delivery</option>
-        <option>Poor Customer Service</option>
-        <option>Restaurant Cleanliness</option>
-        <option>Payment Issues</option>
-        <option>Website or Online Ordering Issue</option>
-        <option>Refund or Cancellation Request</option>
-        <option>Compliments &amp; Suggestions</option>
-        <option>Other Inquiry</option>
-      </select>
-      <label for="contact-message">Your Message</label><textarea id="contact-message" name="message" rows="4" placeholder="Tell us everything..." required></textarea>
-      <button class="button button-primary form-submit" type="submit"><svg class="whatsapp-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.2 11.6a8.2 8.2 0 0 1-12.1 7.2L3 20l1.2-4.9a8.2 8.2 0 1 1 16-3.5Z"></path><path d="M8.2 7.8c-.2.5-.5 1.1-.4 1.8.2 1.4 1.6 3.2 3.1 4.2 1.5 1 2.8 1.3 3.5 1 .5-.2 1-.9 1.1-1.3l-1.8-.9-.9 1.1c-1.1-.5-2-1.3-2.6-2.4l.8-.9-.9-1.9-1.9.3Z"></path></svg> Send Message <span aria-hidden="true">↗</span></button>
-      <p class="whatsapp-note">WhatsApp akan terbuka dengan pesan yang sudah disiapkan. Tekan Send di WhatsApp untuk mengirim.</p>
-      <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-    </form>
-    <div class="contact-art reveal"><div class="drink-photo"><img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=700&q=85" alt="Minuman segar untuk menemani menu QuickBite" loading="lazy"></div><span class="art-spark">✦</span><p>Stay Hungry,<br><em>Stay QuickBite!</em></p><span class="art-underline"></span></div>
-  </div></section>
   </main>
   <footer class="site-footer"><div class="container footer-main reveal">
     <div class="footer-brand"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">🍔</span><span class="brand-name">Quick<span>Bite</span></span></a><p>Delicious Food,<br>Happy Moments!</p><span class="footer-slogan">Fast Service. Great Taste. Always.</span></div>
