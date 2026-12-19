@@ -1,14 +1,37 @@
 "use strict";
+observeReveals("#complaint-categories");
 observeReveals("#contact");
 
-const adminWhatsApp = "628XXXXXXXXXX";
+const adminWhatsApp = "6281226470386";
 const contactForm = document.getElementById("contact-form");
 const formStatus = document.getElementById("form-status");
+const subjectSelect = contactForm.elements.subject;
+const categoryCards = document.querySelectorAll(".complaint-category-card");
 
-["name", "email", "message"].forEach((fieldName) => {
+["name", "email", "subject", "message"].forEach((fieldName) => {
   contactForm.elements[fieldName].addEventListener("input", (event) => {
     event.currentTarget.setCustomValidity("");
   });
+});
+
+function updateSelectedCategory(category) {
+  categoryCards.forEach((card) => {
+    card.setAttribute("aria-pressed", String(card.dataset.category === category));
+  });
+}
+
+categoryCards.forEach((card) => {
+  card.addEventListener("click", () => {
+    const category = card.dataset.category;
+    subjectSelect.value = category;
+    updateSelectedCategory(category);
+    document.getElementById("contact").scrollIntoView({ behavior: "smooth", block: "center" });
+    subjectSelect.focus({ preventScroll: true });
+  });
+});
+
+subjectSelect.addEventListener("change", () => {
+  updateSelectedCategory(subjectSelect.value);
 });
 
 contactForm.addEventListener("submit", (event) => {
@@ -38,7 +61,7 @@ Full Name: ${name.value.trim()}
 Email Address: ${email.value.trim()}
 
 COMPLAINT DETAILS:
-Subject: ${subject.value}
+Subject / Complaint Category: ${subject.value}
 
 Customer Message:
 ${message.value.trim()}

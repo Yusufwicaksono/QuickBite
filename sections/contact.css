@@ -1,3 +1,29 @@
+.complaint-categories { background: var(--white); }
+
+.complaint-categories-heading { max-width: 650px; margin: 0 auto 34px; text-align: center; }
+
+.complaint-categories-heading .section-title { margin: 9px 0 10px; font-size: clamp(26px, 3.6vw, 40px); }
+
+.complaint-categories-heading > p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+
+.complaint-category-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+
+.complaint-category-card { display: flex; flex-direction: column; min-width: 0; padding: 0; overflow: hidden; border: 1px solid #eee5d9; border-radius: 14px; color: var(--ink); background: #fff; box-shadow: 0 8px 24px #38230c0d; cursor: pointer; font: inherit; text-align: left; transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
+
+.complaint-category-card:hover { transform: translateY(-4px); border-color: #efc84a; box-shadow: 0 16px 32px #38230c1a; }
+
+.complaint-category-card:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+
+.complaint-category-card[aria-pressed="true"] { border-color: var(--red); box-shadow: 0 0 0 2px var(--red), 0 14px 30px #c9141e20; }
+
+.complaint-category-card > img { display: block; width: 100%; aspect-ratio: 1.55; object-fit: cover; background: #f3eee6; }
+
+.complaint-category-copy { display: grid; align-content: start; gap: 8px; min-height: 106px; padding: 16px; }
+
+.complaint-category-copy strong { font: 700 15px/1.35 var(--font-display); }
+
+.complaint-category-copy > span { color: var(--muted); font-size: 11px; line-height: 1.6; }
+
 .contact-section { background: #fff3dc; }
 
 .contact-grid { display: grid; grid-template-columns: .95fr 1.03fr .86fr; align-items: center; gap: clamp(30px, 4vw, 58px); }
@@ -73,7 +99,23 @@
 }
 
 @media (max-width: 1050px) {
+.complaint-category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+}
+
+@media (max-width: 1050px) {
 .contact-art { display: none; }
+}
+
+@media (max-width: 760px) {
+.complaint-categories-heading { margin-bottom: 26px; }
+}
+
+@media (max-width: 760px) {
+.complaint-category-grid { gap: 14px; }
+}
+
+@media (max-width: 480px) {
+.complaint-category-grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 760px) {
