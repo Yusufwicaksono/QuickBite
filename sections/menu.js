@@ -1,13 +1,6 @@
 "use strict";
 const adminWhatsApp = "6281226470386";
 const ORDER_URL = `https://wa.me/${adminWhatsApp}?text=`;
-const MERCHANT_QRIS_IMAGE = "";
-const PAYMENT_STATUS = Object.freeze({
-  PENDING: "PENDING",
-  WAITING_VERIFICATION: "WAITING VERIFICATION",
-  PAID: "PAID",
-  FAILED: "FAILED"
-});
 const menuItems = [
   { name: "Classic Beef Burger", price: 20000, category: "Burger", image: "photo-1568901346375-23c9450c58cd", description: "Beef patty juicy, sayuran segar, dan saus khas QuickBite dalam roti lembut bertabur wijen.", tag: "Best seller" },
   { name: "Crispy Fried Chicken", price: 18000, category: "Chicken", image: "photo-1626082927389-6cd097cdc6ec", description: "Ayam pilihan berbalut tepung berbumbu yang renyah di luar dan tetap juicy di dalam.", tag: "Crispy!" },
@@ -235,132 +228,31 @@ function renderCheckout() {
     const item = menuItems[index];
     return `<li><span>${item.name} × ${quantity}</span><strong>${formatPrice(item.price * quantity)}</strong></li>`;
   }).join("");
+  const orderLines = checkoutOrder.items.map(([index, quantity]) => {
+    const item = menuItems[index];
+    return `${item.name} × ${quantity} - ${formatPrice(item.price * quantity)}`;
+  });
+  const whatsappMessage = [
+    "Halo QuickBite! Saya ingin memesan:",
+    "",
+    ...orderLines,
+    "",
+    `Order ID: ${checkoutOrder.id}`,
+    `Total: ${formatPrice(checkoutOrder.total)}`
+  ].join("\n");
+  const whatsappUrl = `${ORDER_URL}${encodeURIComponent(whatsappMessage)}`;
 
   dialogContent.innerHTML = `
     <div class="payment-content">
       <button class="payment-back" type="button" data-back-to-cart>← Kembali ke keranjang</button>
       <div class="payment-brand"><span class="brand-mark" aria-hidden="true">🍔</span><span class="brand-name">Quick<span>Bite</span></span></div>
-      <span class="dialog-category">SECURE YOUR ORDER</span>
+      <span class="dialog-category">YOUR QUICKBITE ORDER</span>
       <h2 id="detail-title">Checkout</h2>
-      <p class="payment-intro">Periksa pesanan dan pilih metode pembayaran.</p>
+      <p class="payment-intro">Periksa pesanan sebelum mengirim ke admin.</p>
       <div class="payment-order-meta"><span>Order ID</span><strong>${checkoutOrder.id}</strong></div>
       <ul class="payment-order-items">${entries}</ul>
       <div class="payment-total"><span>Total pembayaran</span><strong>${formatPrice(checkoutOrder.total)}</strong></div>
-      <fieldset class="payment-methods">
-        <legend>Payment Method</legend>
-        <label class="payment-method is-selected">
-          <input type="radio" name="payment-method" value="qris-shopeepay" checked>
-          <span class="shopeepay-logo" aria-label="ShopeePay"><span class="shopeepay-mark" aria-hidden="true">S</span><span>ShopeePay</span></span>
-          <span class="payment-method-description">QRIS (ShopeePay)<small>Scan QRIS menggunakan ShopeePay untuk menyelesaikan pembayaran.</small></span>
-        </label>
-      </fieldset>
-      <p class="payment-small-note">Pembayaran QRIS akan diverifikasi admin secara manual. COD belum tersedia.</p>
-      <button class="button button-primary cart-checkout-start" type="button" data-show-qris>Lanjutkan ke Pembayaran <span aria-hidden="true">→</span></button>
-    </div>`;
-}
-
-function renderQrisPayment() {
-  dialogContent.innerHTML = `
-    <div class="payment-content qris-content">
-      <button class="payment-back" type="button" data-back-to-checkout>← Kembali ke checkout</button>
-      <div class="payment-brand"><span class="brand-mark" aria-hidden="true">🍔</span><span class="brand-name">Quick<span>Bite</span></span></div>
-      <span class="dialog-category">QRIS · SHOPEEPAY</span>
-      <h2 id="detail-title">Complete Your Payment</h2>
-      <p class="payment-intro">Order ID: <strong>${checkoutOrder.id}</strong></p>
-      <div class="payment-total qris-total"><span>Total pembayaran</span><strong>${formatPrice(checkoutOrder.total)}</strong></div>
-      <div class="qris-card">
-        <img class="merchant-qris-image" alt="QRIS resmi merchant QuickBite" hidden>
-        <div class="qris-missing" role="status">
-          <span class="qris-missing-icon" aria-hidden="true">▦</span>
-          <strong>QRIS resmi belum ditambahkan</strong>
-          <span>Admin perlu menambahkan gambar merchant ke <code>${MERCHANT_QRIS_IMAGE || "image/qris-quickbite.png"}</code>.</span>
-        </div>
-      </div>
-      <p class="qris-caption">Scan QR Code menggunakan ShopeePay</p>
-      <ol class="payment-instructions">
-        <li>Buka aplikasi ShopeePay dan pilih Scan / Bayar.</li>
-        <li>Scan QRIS resmi QuickBite, lalu pastikan nama merchant sesuai.</li>
-        <li>Periksa nominal <strong>${formatPrice(checkoutOrder.total)}</strong> dan selesaikan pembayaran.</li>
-        <li>Kembali ke halaman ini untuk mengirim konfirmasi.</li>
-      </ol>
-      <p class="payment-review-note">Status awal: <span class="payment-status">${PAYMENT_STATUS.PENDING}</span>. Screenshot bukan bukti pembayaran terverifikasi.</p>
-      <button class="button button-primary cart-checkout-start qris-completed-button" type="button" data-show-confirmation disabled>I Have Completed Payment</button>
-    </div>`;
-
-  const qrisImage = dialogContent.querySelector(".merchant-qris-image");
-  const qrisMissing = dialogContent.querySelector(".qris-missing");
-  const completedPaymentButton = dialogContent.querySelector(".qris-completed-button");
-  qrisImage.addEventListener("load", () => {
-    qrisImage.hidden = false;
-    qrisMissing.hidden = true;
-    completedPaymentButton.disabled = false;
-  }, { once: true });
-  qrisImage.addEventListener("error", () => {
-    qrisImage.hidden = true;
-    qrisMissing.hidden = false;
-  }, { once: true });
-  if (MERCHANT_QRIS_IMAGE) {
-    qrisImage.src = MERCHANT_QRIS_IMAGE;
-    if (qrisImage.complete && qrisImage.naturalWidth > 0) {
-      qrisImage.hidden = false;
-      qrisMissing.hidden = true;
-      completedPaymentButton.disabled = false;
-    }
-  }
-}
-
-function renderPaymentConfirmation() {
-  dialogContent.innerHTML = `
-    <div class="payment-content confirmation-content">
-      <button class="payment-back" type="button" data-back-to-qris>← Kembali ke QRIS</button>
-      <div class="payment-brand"><span class="brand-mark" aria-hidden="true">🍔</span><span class="brand-name">Quick<span>Bite</span></span></div>
-      <span class="dialog-category">MANUAL PAYMENT REVIEW</span>
-      <h2 id="detail-title">Payment Confirmation</h2>
-      <p class="payment-intro">Masukkan nama dan unggah screenshot transaksi ShopeePay untuk membantu admin mencocokkan pembayaran.</p>
-      <form class="payment-confirmation-form">
-        <label for="payment-customer-name">Nama pelanggan</label>
-        <input id="payment-customer-name" name="customerName" type="text" required autocomplete="name" placeholder="Nama lengkap">
-        <label for="payment-order-id">Nomor pesanan (Order ID)</label>
-        <input id="payment-order-id" name="orderId" type="text" value="${checkoutOrder.id}" readonly>
-        <label for="payment-total">Total pembayaran</label>
-        <input id="payment-total" name="total" type="text" value="${formatPrice(checkoutOrder.total)}" readonly>
-        <label for="payment-proof">Bukti pembayaran (screenshot ShopeePay)</label>
-        <input id="payment-proof" name="proof" type="file" accept="image/*" required>
-        <small class="proof-helper">Gambar maksimum 5 MB. File hanya diperiksa di browser ini dan tidak diunggah ke server. Setelah konfirmasi, lampirkan file yang sama secara manual di WhatsApp.</small>
-        <button class="button button-primary cart-checkout-start" type="submit">Submit Payment Confirmation</button>
-      </form>
-      <p class="payment-security-note">Admin tetap harus mencocokkan transaksi di akun merchant. Upload screenshot saja tidak mengubah pembayaran menjadi PAID.</p>
-    </div>`;
-}
-
-function renderSubmittedConfirmation() {
-  const whatsappMessage = [
-    "QUICKBITE PAYMENT CONFIRMATION",
-    "",
-    `Customer Name: ${checkoutOrder.customerName}`,
-    `Order ID: ${checkoutOrder.id}`,
-    `Payment Method: ${checkoutOrder.paymentMethod}`,
-    `Total Payment: ${formatPrice(checkoutOrder.total)}`,
-    `Payment Status: ${checkoutOrder.status}`,
-    "",
-    "Customer has submitted payment confirmation.",
-    "",
-    "Please verify the transaction."
-  ].join("\n");
-  const whatsappUrl = `${ORDER_URL}${encodeURIComponent(whatsappMessage)}`;
-
-  dialogContent.innerHTML = `
-    <div class="payment-content confirmation-result">
-      <div class="payment-brand"><span class="brand-mark" aria-hidden="true">🍔</span><span class="brand-name">Quick<span>Bite</span></span></div>
-      <span class="dialog-category">CONFIRMATION RECEIVED</span>
-      <h2 id="detail-title">Thank you</h2>
-      <p class="confirmation-message">Your payment confirmation has been submitted. Please wait for admin verification.</p>
-      <div class="payment-order-meta"><span>Order ID</span><strong>${checkoutOrder.id}</strong></div>
-      <div class="payment-total"><span>Payment status</span><strong class="payment-status">${checkoutOrder.status}</strong></div>
-      <p class="payment-security-note">Konfirmasi ini belum terkirim ke admin melalui website. Kirim pesan WhatsApp dan lampirkan screenshot agar admin menerima permintaan verifikasi.</p>
-      <p class="payment-security-note">Belum ada verifikasi otomatis. Jangan anggap pembayaran berhasil sampai admin mencocokkan transaksi pada akun merchant. Status PAID atau FAILED hanya dapat ditetapkan setelah pemeriksaan.</p>
-      <p class="whatsapp-attachment-note">Untuk mengirim bukti ke admin, buka WhatsApp, lampirkan screenshot pembayaran secara manual, lalu tekan Send.</p>
-      <a class="button button-primary cart-checkout-start whatsapp-payment-link" href="${whatsappUrl}" target="_blank" rel="noopener noreferrer">Hubungi Admin via WhatsApp <span aria-hidden="true">↗</span></a>
+      <a class="button button-primary cart-checkout-start" href="${whatsappUrl}" target="_blank" rel="noopener noreferrer">Pesan via WhatsApp <span aria-hidden="true">↗</span></a>
     </div>`;
 }
 
@@ -418,31 +310,13 @@ dialogContent.addEventListener("click", (event) => {
     checkoutOrder = {
       id: createOrderId(),
       items,
-      total,
-      paymentMethod: "QRIS - ShopeePay",
-      status: PAYMENT_STATUS.PENDING
+      total
     };
     renderCheckout();
     return;
   }
   if (event.target.closest("[data-back-to-cart]")) {
     renderCartContents();
-    return;
-  }
-  if (event.target.closest("[data-show-qris]")) {
-    renderQrisPayment();
-    return;
-  }
-  if (event.target.closest("[data-back-to-checkout]")) {
-    renderCheckout();
-    return;
-  }
-  if (event.target.closest("[data-show-confirmation]")) {
-    renderPaymentConfirmation();
-    return;
-  }
-  if (event.target.closest("[data-back-to-qris]")) {
-    renderQrisPayment();
     return;
   }
   const quantityButton = event.target.closest("[data-quantity-action]");
@@ -475,36 +349,6 @@ dialogContent.addEventListener("click", (event) => {
     updateCartCount();
     renderCartContents();
   }
-});
-dialogContent.addEventListener("change", (event) => {
-  if (event.target.matches("#payment-proof")) event.target.setCustomValidity("");
-});
-dialogContent.addEventListener("input", (event) => {
-  if (event.target.matches("#payment-customer-name")) event.target.setCustomValidity("");
-});
-dialogContent.addEventListener("submit", (event) => {
-  if (!event.target.matches(".payment-confirmation-form")) return;
-  event.preventDefault();
-  const form = event.target;
-  const customerName = form.elements.customerName;
-  const proofInput = form.querySelector("#payment-proof");
-  const proof = proofInput.files[0];
-  customerName.setCustomValidity(customerName.value.trim() ? "" : "Masukkan nama pelanggan.");
-  if (proof && !proof.type.startsWith("image/")) {
-    proofInput.setCustomValidity("Pilih file gambar sebagai screenshot pembayaran.");
-  } else if (proof && proof.size > 5 * 1024 * 1024) {
-    proofInput.setCustomValidity("Ukuran screenshot maksimal 5 MB.");
-  } else {
-    proofInput.setCustomValidity("");
-  }
-  if (!form.checkValidity()) {
-    form.reportValidity();
-    return;
-  }
-
-  checkoutOrder.customerName = customerName.value.trim();
-  checkoutOrder.status = PAYMENT_STATUS.WAITING_VERIFICATION;
-  renderSubmittedConfirmation();
 });
 document.getElementById("open-cart").addEventListener("click", showCart);
 document.getElementById("open-cart").addEventListener("click", () => {

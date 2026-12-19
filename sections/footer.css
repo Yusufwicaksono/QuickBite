@@ -22,11 +22,6 @@
 
 .footer-whatsapp span { color: var(--yellow); }
 
-.payments { display: flex; align-items: center; gap: 19px; margin-top: 20px; }
-
-.payments .shopeepay-logo { color: #ee4d2d; font-size: 13px; }
-
-.payments .shopeepay-mark { width: 20px; height: 20px; border-radius: 6px; font-size: 11px; }
 
 .footer-bottom { display: flex; align-items: center; justify-content: space-between; min-height: 53px; border-top: 1px solid #35322f; color: #918b84; font-size: 9px; }
 

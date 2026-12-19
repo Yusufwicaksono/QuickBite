@@ -185,81 +185,6 @@ to { opacity: 1; transform: translateY(0); }
 
 .payment-total > strong { color: var(--red); font: 800 23px var(--font-display); }
 
-.payment-methods { margin: 20px 0 12px; padding: 0; border: 0; }
-
-.payment-methods legend { margin-bottom: 10px; font: 700 15px var(--font-display); }
-
-.payment-method { display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 12px; padding: 14px; border: 1px solid #f1c994; border-radius: 11px; background: #fff9f0; cursor: pointer; }
-
-.payment-method input { width: 16px; height: 16px; margin: 0; accent-color: var(--red); }
-
-.shopeepay-logo { display: inline-flex; align-items: center; gap: 6px; color: #ee4d2d; font-size: 12px; font-weight: 800; white-space: nowrap; }
-
-.shopeepay-mark { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; color: white; background: #ee4d2d; font: 800 15px var(--font-display); }
-
-.payment-method-description { display: grid; gap: 4px; color: var(--ink); font-size: 11px; font-weight: 800; }
-
-.payment-method-description small { color: var(--muted); font-size: 9px; font-weight: 500; line-height: 1.5; }
-
-.payment-small-note, .payment-review-note, .payment-security-note, .whatsapp-attachment-note { color: var(--muted); font-size: 10px; line-height: 1.65; }
-
-.payment-small-note { margin: 0 0 17px; }
-
-.qris-content { text-align: center; }
-
-.qris-content .payment-back { display: block; text-align: left; }
-
-.qris-content .payment-brand { justify-content: center; }
-
-.qris-content > .dialog-category { display: block; }
-
-.qris-content .payment-intro { margin-top: 8px; }
-
-.qris-total { margin: 12px auto 18px; max-width: 390px; padding: 10px 0; }
-
-.qris-card { display: grid; place-items: center; width: min(100%, 340px); min-height: 280px; margin: 0 auto; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: white; box-shadow: 0 12px 30px rgba(64,43,20,.08); }
-
-.merchant-qris-image { display: block; width: 100%; max-height: 340px; aspect-ratio: 1; object-fit: contain; }
-
-.qris-missing { display: flex; align-items: center; flex-direction: column; justify-content: center; gap: 10px; min-height: 250px; padding: 20px; color: var(--muted); font-size: 11px; line-height: 1.6; }
-
-.qris-missing[hidden] { display: none; }
-
-.qris-missing strong { color: var(--ink); font-size: 13px; }
-
-.qris-missing code { color: var(--red); font-size: 10px; overflow-wrap: anywhere; }
-
-.qris-missing-icon { color: #d7d0c5; font-size: 64px; line-height: 1; }
-
-.qris-caption { margin: 14px 0 18px; color: var(--ink); font-size: 13px; font-weight: 800; }
-
-.payment-instructions { display: grid; gap: 9px; max-width: 430px; margin: 0 auto 15px; padding-left: 22px; color: var(--muted); font-size: 10px; line-height: 1.6; text-align: left; }
-
-.payment-instructions strong { color: var(--ink); }
-
-.payment-status { display: inline-block; padding: 5px 9px; border-radius: 999px; color: #8a5700; background: #fff0c2; font-size: 10px; font-weight: 800; }
-
-.payment-review-note { margin: 0 0 17px; }
-
-.payment-confirmation-form { display: grid; gap: 8px; text-align: left; }
-
-.payment-confirmation-form label { margin-top: 5px; color: #676159; font-size: 10px; font-weight: 700; }
-
-.payment-confirmation-form input { width: 100%; min-height: 42px; padding: 10px 12px; border: 1px solid #e9e1d6; border-radius: 7px; outline: none; color: var(--ink); background: white; font: inherit; font-size: 11px; }
-
-.payment-confirmation-form input:focus { border-color: var(--red); box-shadow: 0 0 0 3px #c9141e18; }
-
-.payment-confirmation-form input[readonly] { color: var(--muted); background: #faf8f4; }
-
-.payment-confirmation-form input[type="file"] { min-height: auto; padding: 9px; }
-
-.proof-helper { margin: -2px 0 9px; color: var(--muted); font-size: 9px; line-height: 1.6; }
-
-.payment-confirmation-form .cart-checkout-start { margin-top: 6px; }
-
-.payment-security-note { margin: 15px 0 0; }
-
-.confirmation-result { text-align: center; }
 
 .confirmation-result .payment-brand { justify-content: center; }
 
@@ -379,26 +304,6 @@ to { opacity: 1; transform: translateY(0); }
 
 @media (max-width: 760px) {
 .payment-content > h2 { font-size: 24px; }
-}
-
-@media (max-width: 760px) {
-.payment-method { grid-template-columns: auto 1fr; }
-}
-
-@media (max-width: 760px) {
-.shopeepay-logo { grid-column: 2; grid-row: 1; }
-}
-
-@media (max-width: 760px) {
-.payment-method-description { grid-column: 2; grid-row: 2; }
-}
-
-@media (max-width: 760px) {
-.payment-method input { grid-column: 1; grid-row: 1 / span 2; }
-}
-
-@media (max-width: 760px) {
-.qris-card { min-height: 240px; }
 }
 
 @media (max-width: 760px) {
