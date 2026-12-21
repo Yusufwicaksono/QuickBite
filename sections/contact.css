@@ -1,4 +1,4 @@
-.support-section { padding: 66px 0 90px; background: #fffaf1; }
+.support-section { padding: 66px 0 90px; background: linear-gradient(140deg, #fff9ed 0%, #fff0ef 48%, #eef5ff 100%); }
 .support-container { max-width: 1000px; }
 .support-hero { margin: 0 auto 30px; text-align: center; }
 .support-badge { display: inline-flex; padding: 8px 13px; border: 1px solid #f1d984; border-radius: 999px; color: #80620b; background: #fff5cc; font-size: 10px; font-weight: 800; letter-spacing: 1.4px; }

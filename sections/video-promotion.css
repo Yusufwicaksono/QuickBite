@@ -1,6 +1,6 @@
 .video-promotion {
   color: var(--ink);
-  background: var(--cream);
+  background: linear-gradient(130deg, #fff0e7 0%, #fff9e9 48%, #edf8f2 100%);
 }
 
 .video-promotion-heading {
@@ -32,10 +32,10 @@
   margin-inline: auto;
   padding: 9px;
   overflow: hidden;
-  border: 1px solid rgba(23, 22, 21, .08);
+  border: 1px solid rgba(201, 20, 30, .12);
   border-radius: 20px;
-  background: var(--white);
-  box-shadow: 0 24px 60px rgba(37, 22, 12, .16), 0 4px 14px rgba(201, 20, 30, .08);
+  background: linear-gradient(135deg, #fff, #fff8ef);
+  box-shadow: 0 24px 60px rgba(37, 22, 12, .15), 0 4px 18px rgba(201, 20, 30, .12);
 }
 
 .video-promotion-frame video {

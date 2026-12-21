@@ -1,4 +1,4 @@
-.site-footer { color: rgba(255,255,255,.7); background: #171615; }
+.site-footer { color: rgba(255,255,255,.7); background: linear-gradient(115deg, #171615 0%, #201a1b 54%, #182320 100%); }
 
 .footer-main { display: grid; grid-template-columns: 1.1fr 1.2fr .9fr 1fr; align-items: start; gap: 32px; padding-top: 53px; padding-bottom: 42px; }
 

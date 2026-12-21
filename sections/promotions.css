@@ -2,7 +2,7 @@
 
 .spark-two { right: 7%; bottom: 35px; font-size: 43px; }
 
-.promotion { overflow: hidden; color: var(--white); background: var(--red); }
+.promotion { position: relative; overflow: hidden; color: var(--white); background: radial-gradient(ellipse at 82% 18%, rgba(255,198,41,.24), transparent 31%), radial-gradient(ellipse at 13% 90%, rgba(255,115,74,.25), transparent 36%), linear-gradient(115deg, #a90f18 0%, #c9141e 54%, #e34232 100%); }
 
 .promo-inner { position: relative; display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; min-height: 370px; }
 

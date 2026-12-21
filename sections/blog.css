@@ -1,3 +1,5 @@
+.blog { background: linear-gradient(135deg, var(--surface-blue) 0%, var(--surface-lavender) 54%, #fff5ec 100%); }
+
 .read-more { padding: 0; border: 0; color: var(--red); background: none; font-size: 11px; font-weight: 800; }
 
 .read-more span { display: inline-block; margin-left: 5px; transition: transform .2s ease; }
@@ -12,7 +14,7 @@
 
 .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
 
-.blog-card { overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--white); transition: transform .25s ease, box-shadow .25s ease; }
+.blog-card { overflow: hidden; border: 1px solid rgba(89,86,127,.13); border-radius: 16px; background: var(--white); box-shadow: 0 8px 24px rgba(47,44,75,.055); transition: transform .25s ease, box-shadow .25s ease; }
 
 .blog-card:hover { transform: translateY(-5px); box-shadow: 0 15px 34px #20150714; }
 
@@ -25,6 +27,10 @@
 .blog-card-content { padding: 21px 21px 23px; }
 
 .blog-meta { color: var(--red); font-size: 9px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+
+.blog-card:nth-child(3n+2) .blog-meta { color: var(--accent-teal); }
+
+.blog-card:nth-child(3n) .blog-meta { color: var(--accent-purple); }
 
 .blog-card h3 { margin: 10px 0 8px; font: 700 19px/1.2 var(--font-display); }
 

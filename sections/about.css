@@ -1,8 +1,10 @@
 .about-grid { display: grid; grid-template-columns: 1.08fr 1.13fr .72fr; align-items: center; gap: clamp(28px, 4vw, 55px); }
 
+.about { background: linear-gradient(128deg, #fff8eb 0%, #fffdf9 49%, var(--surface-mint) 100%); }
+
 .about-photo { position: relative; min-height: 390px; }
 
-.about-photo > img { width: 100%; height: 390px; border-radius: 13px; object-fit: cover; }
+.about-photo > img { width: 100%; height: 390px; border: 5px solid rgba(255,255,255,.8); border-radius: 20px; object-fit: cover; box-shadow: 0 18px 42px rgba(60,37,19,.14); }
 
 .photo-stamp { position: absolute; left: -14px; bottom: 23px; display: flex; flex-direction: column; padding: 17px 19px 15px; color: var(--ink); background: var(--yellow); border-radius: 4px 14px 4px 14px; transform: rotate(-4deg); box-shadow: 0 9px 22px #0002; }
 
@@ -24,19 +26,25 @@
 
 .values { display: flex; flex-direction: column; gap: 13px; }
 
-.value-card { display: flex; align-items: flex-start; gap: 15px; padding: 22px 19px; background: #fff2f0; border-radius: 9px; }
+.value-card { display: flex; align-items: flex-start; gap: 15px; padding: 22px 19px; border: 1px solid #f3dddd; background: linear-gradient(135deg, #fff0ef, #fff9f5); border-radius: 14px; box-shadow: 0 8px 22px rgba(113,44,33,.05); transition: transform .22s ease, box-shadow .22s ease; }
 
-.value-card:nth-child(2) { background: #fff7e6; }
+.value-card:hover { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(60,37,19,.1); }
+
+.value-card:nth-child(2) { border-color: #d7eadb; background: linear-gradient(135deg, var(--surface-mint), #f7fff8); }
+
+.value-card:nth-child(2) .value-icon { color: var(--accent-green); background: white; }
 
 .value-icon { display: grid; place-items: center; flex: 0 0 39px; height: 39px; border-radius: 50%; color: var(--red); background: var(--white); font-size: 24px; }
 
 .value-card h3 { margin: 1px 0 7px; color: var(--red); font: 700 15px var(--font-display); }
 
+.value-card:nth-child(2) h3 { color: var(--accent-green); }
+
 .value-card p { margin: 0; color: #625e59; font-size: 11px; line-height: 1.6; }
 
 .values-note { padding-top: 9px; color: var(--muted); text-align: center; font-size: 11px; }
 
-.values-note span { color: var(--red); font-weight: 800; }
+.values-note span { color: var(--accent-teal); font-weight: 800; }
 
 @media (max-width: 1050px) {
 .about-grid { grid-template-columns: 1fr 1fr; }

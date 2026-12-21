@@ -1,5 +1,5 @@
 .reservation-section {
-  background: #fff3dc;
+  background: linear-gradient(125deg, #fff3dc 0%, #fff1ec 51%, #f0effb 100%);
 }
 
 .reservation-layout {
@@ -33,7 +33,7 @@
   padding: 18px;
   border: 1px solid #f0e4cd;
   border-radius: 10px;
-  background: rgba(255,255,255,.72);
+  background: linear-gradient(125deg, rgba(255,255,255,.9), #f3effb);
 }
 
 .reservation-note-icon {
@@ -68,8 +68,8 @@
   padding: 30px;
   border: 1px solid #f0e4cd;
   border-radius: 14px;
-  background: rgba(255,255,255,.9);
-  box-shadow: 0 16px 42px #8f70451c;
+  background: linear-gradient(145deg, #fff, #fffaf3 55%, #f8f6ff);
+  box-shadow: 0 18px 46px rgba(81,59,105,.12);
 }
 
 .reservation-form-heading {
