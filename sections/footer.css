@@ -1,6 +1,6 @@
 .site-footer { color: rgba(255,255,255,.7); background: #171615; }
 
-.footer-main { display: grid; grid-template-columns: 1.1fr 1.2fr .8fr; align-items: start; gap: 40px; padding-top: 53px; padding-bottom: 42px; }
+.footer-main { display: grid; grid-template-columns: 1.1fr 1.2fr .9fr 1fr; align-items: start; gap: 32px; padding-top: 53px; padding-bottom: 42px; }
 
 .footer-brand .brand { color: var(--white); }
 
@@ -10,15 +10,23 @@
 
 .footer-slogan { color: #9e9991; font-size: 9px; }
 
-.footer-label { color: #9b938b; font-size: 8px; font-weight: 800; letter-spacing: 1.8px; }
+.footer-label { margin: 0; color: #9b938b; font-size: 9px; font-weight: 800; letter-spacing: 1.8px; }
 
 .footer-nav { display: flex; flex-wrap: wrap; gap: 12px 20px; margin-top: 18px; }
 
-.footer-nav a { font-size: 10px; transition: color .2s ease; }
+.footer-nav a, .footer-contact > a:not(.footer-whatsapp) { font-size: 11px; transition: color .2s ease; }
 
-.footer-nav a:hover, .footer-bottom a:hover { color: var(--yellow); }
+.footer-nav a:hover, .footer-contact > a:hover, .footer-bottom a:hover { color: var(--yellow); }
 
-.footer-whatsapp { display: flex; justify-content: space-between; align-items: center; max-width: 215px; margin-top: 16px; padding-bottom: 11px; border-bottom: 1px solid #45413d; color: var(--white); font: 600 15px var(--font-display); }
+.footer-hours, .footer-contact { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+
+.footer-hours p { margin: 0; font-size: 11px; line-height: 1.6; }
+
+.footer-hours strong { display: block; color: var(--white); font-size: 13px; }
+
+.footer-note { color: #9e9991; font-size: 10px !important; }
+
+.footer-whatsapp { display: flex; justify-content: space-between; align-items: center; width: 100%; max-width: 215px; padding-bottom: 8px; border-bottom: 1px solid #45413d; color: var(--white); font: 600 13px var(--font-display); }
 
 .footer-whatsapp span { color: var(--yellow); }
 
@@ -30,7 +38,7 @@
 .footer-bottom a { color: #d7d0c8; }
 
 @media (max-width: 760px) {
-.footer-main { grid-template-columns: 1fr 1fr; gap: 32px 20px; padding-top: 42px; }
+.footer-main { grid-template-columns: 1fr 1fr; gap: 30px 20px; padding-top: 42px; }
 }
 
 @media (max-width: 760px) {
@@ -38,7 +46,7 @@
 }
 
 @media (max-width: 760px) {
-.footer-order { grid-column: 1/-1; }
+.footer-contact { grid-column: 1/-1; }
 }
 
 @media (max-width: 760px) {

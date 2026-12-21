@@ -15,35 +15,41 @@ const ticketPanel = document.getElementById("ticket-panel");
 const attachmentReminder = document.getElementById("attachment-reminder");
 const categoryOptionsByTopic = {
   "Restaurant Complaint": [
-    { name: "Cashier & Staff", details: ["Cashier service", "Staff attitude", "Staff friendliness", "Slow service"] },
-    { name: "Food & Beverages", details: ["Food quality", "Food taste", "Undercooked food", "Cold food", "Ingredient freshness", "Drink did not match my order"] },
-    { name: "Orders & Queues", details: ["Incorrect order", "Missing items", "Late order", "Long queue"] },
-    { name: "Cleanliness & Payment", details: ["Table cleanliness", "Restaurant cleanliness", "Dining equipment cleanliness", "Payment issue", "Billing error"] }
+    { name: "Kasir & Staf", details: ["Pelayanan kasir", "Sikap staf", "Keramahan staf", "Pelayanan lambat"] },
+    { name: "Makanan & Minuman", details: ["Kualitas makanan", "Rasa makanan", "Makanan kurang matang", "Makanan dingin", "Kesegaran bahan", "Minuman tidak sesuai pesanan"] },
+    { name: "Pesanan & Antrean", details: ["Pesanan salah", "Item kurang", "Pesanan terlambat", "Antrean panjang"] },
+    { name: "Kebersihan & Pembayaran", details: ["Kebersihan meja", "Kebersihan restoran", "Kebersihan peralatan makan", "Masalah pembayaran", "Kesalahan tagihan"] }
   ],
   "Ask About Menu": [
-    { name: "Ingredients & Allergens", details: ["Ingredient information", "Allergen information", "Dietary requirements"] },
-    { name: "Menu Availability", details: ["Item availability", "Seasonal menu", "Restaurant availability"] },
-    { name: "Menu Prices", details: ["Price information", "Combo or meal information"] },
-    { name: "Other Menu Question", details: ["Other menu inquiry"] }
+    { name: "Bahan & Alergen", details: ["Informasi bahan", "Informasi alergen", "Kebutuhan pola makan"] },
+    { name: "Ketersediaan Menu", details: ["Ketersediaan produk", "Menu musiman", "Ketersediaan di restoran"] },
+    { name: "Harga Menu", details: ["Informasi harga", "Informasi paket atau hidangan"] },
+    { name: "Pertanyaan Menu Lainnya", details: ["Pertanyaan menu lainnya"] }
   ],
   "Service Suggestions": [
-    { name: "Food & Beverages", details: ["New menu suggestion", "Food quality suggestion", "Beverage suggestion"] },
-    { name: "Customer Service", details: ["Staff service suggestion", "Queue or ordering suggestion"] },
-    { name: "Restaurant Experience", details: ["Cleanliness suggestion", "Restaurant facilities suggestion"] },
-    { name: "Other Suggestion", details: ["Other service suggestion"] }
+    { name: "Makanan & Minuman", details: ["Saran menu baru", "Saran kualitas makanan", "Saran minuman"] },
+    { name: "Layanan Pelanggan", details: ["Saran pelayanan staf", "Saran antrean atau pemesanan"] },
+    { name: "Pengalaman di Restoran", details: ["Saran kebersihan", "Saran fasilitas restoran"] },
+    { name: "Saran Lainnya", details: ["Saran layanan lainnya"] }
   ],
   "Order & Delivery": [
-    { name: "Order Accuracy", details: ["Incorrect order", "Missing items", "Special request not followed"] },
-    { name: "Delivery Timing", details: ["Delayed delivery", "Delivery status question"] },
-    { name: "Delivery Experience", details: ["Delivery handoff", "Packaging issue"] },
-    { name: "Payment & Billing", details: ["Payment issue", "Billing error", "Refund question"] }
+    { name: "Ketepatan Pesanan", details: ["Pesanan salah", "Item kurang", "Permintaan khusus tidak dipenuhi"] },
+    { name: "Waktu Pengiriman", details: ["Pengiriman terlambat", "Pertanyaan status pengiriman"] },
+    { name: "Pengalaman Pengiriman", details: ["Serah terima pesanan", "Masalah kemasan"] },
+    { name: "Pembayaran & Tagihan", details: ["Masalah pembayaran", "Kesalahan tagihan", "Pertanyaan pengembalian dana"] }
   ]
 };
 const topicDescriptions = {
-  "Restaurant Complaint": "Tell us what happened at the restaurant or with your meal.",
-  "Ask About Menu": "Ask our team about menu items, ingredients, availability, or other menu questions.",
-  "Service Suggestions": "Share an idea that could make the QuickBite experience better.",
-  "Order & Delivery": "Tell us about an order or delivery issue so we can review the details."
+  "Restaurant Complaint": "Ceritakan kejadian yang Anda alami di restoran atau terkait pesanan makanan.",
+  "Ask About Menu": "Tanyakan kepada tim kami tentang menu, bahan, ketersediaan, atau informasi lainnya.",
+  "Service Suggestions": "Bagikan ide yang dapat meningkatkan pengalaman bersama QuickBite.",
+  "Order & Delivery": "Ceritakan masalah pesanan atau pengiriman agar kami dapat menindaklanjutinya."
+};
+const topicLabels = {
+  "Restaurant Complaint": "Keluhan Restoran",
+  "Ask About Menu": "Tanya Menu",
+  "Service Suggestions": "Saran Layanan",
+  "Order & Delivery": "Pesanan & Pengiriman"
 };
 const selectedProducts = new Set();
 const menuItems = window.quickBiteMenuItems;
@@ -71,21 +77,21 @@ function renderProducts() {
     return `<label class="product-card${isSelected ? " is-selected" : ""}">
       <img src="${imageUrl(item.image, 180)}" alt="${item.name}" loading="lazy">
       <span class="product-info"><strong>${item.name}</strong><span>${formatPrice(item.price)}</span></span>
-      <input type="checkbox" value="${index}" aria-label="Select ${item.name}"${isSelected ? " checked" : ""}>
+      <input type="checkbox" value="${index}" aria-label="Pilih ${item.name}"${isSelected ? " checked" : ""}>
     </label>`;
   }).join("");
 }
 
 function updateProductSelection() {
   const names = [...selectedProducts].map((index) => menuItems[index].name);
-  selectionCount.textContent = `${names.length} product${names.length === 1 ? "" : "s"} selected`;
-  selectedProductNames.textContent = names.length ? names.join(", ") : "No products selected yet.";
+  selectionCount.textContent = `${names.length} produk dipilih`;
+  selectedProductNames.textContent = names.length ? names.join(", ") : "Belum ada produk yang dipilih.";
   renderProducts();
 }
 
 function renderComplaintCategories() {
   const topic = contactForm.elements.topic.value;
-  categoryGrid.setAttribute("aria-label", topic === "Restaurant Complaint" ? "Complaint categories" : "Support categories");
+  categoryGrid.setAttribute("aria-label", topic === "Restaurant Complaint" ? "Kategori keluhan" : "Kategori bantuan");
   categoryGrid.innerHTML = categoryOptionsByTopic[topic].map((option) => `
     <button type="button" class="complaint-category${selectedCategory === option.name ? " is-active" : ""}" data-complaint-category="${option.name}" aria-pressed="${selectedCategory === option.name}">
       <strong>${option.name}</strong>
@@ -97,7 +103,7 @@ function chooseCategory(categoryName) {
   if (!category) return;
   selectedCategory = categoryName;
   invalidatePreparedTicket();
-  subcategorySelect.innerHTML = `<option value="">Select a detail</option>${category.details.map((detail) => `<option value="${detail}">${detail}</option>`).join("")}`;
+  subcategorySelect.innerHTML = `<option value="">Pilih detail</option>${category.details.map((detail) => `<option value="${detail}">${detail}</option>`).join("")}`;
   subcategoryWrap.hidden = false;
   renderComplaintCategories();
   formStatus.textContent = "";
@@ -130,20 +136,20 @@ function createTicketNumber() {
 
 function validateForm() {
   if (!selectedCategory) {
-    formStatus.textContent = "Please select a complaint category.";
+    formStatus.textContent = "Silakan pilih kategori keluhan atau bantuan.";
     categoryGrid.querySelector("button").focus();
     return false;
   }
   if (!subcategorySelect.value) {
-    formStatus.textContent = "Please select a complaint detail.";
+    formStatus.textContent = "Silakan pilih detail keluhan atau pertanyaan.";
     subcategorySelect.focus();
     return false;
   }
   const topic = contactForm.elements.topic.value;
-  const productRelatedComplaint = selectedCategory === "Food & Beverages" ||
-    (selectedCategory === "Orders & Queues" && ["Incorrect order", "Missing items"].includes(subcategorySelect.value));
+  const productRelatedComplaint = selectedCategory === "Makanan & Minuman" ||
+    (selectedCategory === "Pesanan & Antrean" && ["Pesanan salah", "Item kurang"].includes(subcategorySelect.value));
   if (topic === "Restaurant Complaint" && productRelatedComplaint && selectedProducts.size === 0) {
-    formStatus.textContent = "Please select at least one product for this food or order complaint.";
+    formStatus.textContent = "Silakan pilih minimal satu produk untuk keluhan makanan atau pesanan ini.";
     productsSection.scrollIntoView({ behavior: "smooth", block: "center" });
     productGrid.querySelector("input")?.focus();
     return false;
@@ -170,32 +176,32 @@ function validateForm() {
 
 function buildWhatsAppMessage(ticketNumber) {
   const selectedNames = [...selectedProducts].map((index) => menuItems[index].name);
-  const productText = selectedNames.length ? selectedNames.join(", ") : "Not applicable";
-  return `NEW CUSTOMER COMPLAINT - QUICKBITE
+  const productText = selectedNames.length ? selectedNames.join(", ") : "Tidak berlaku";
+  return `KELUHAN PELANGGAN BARU - QUICKBITE
 
-CUSTOMER INFORMATION:
-Name: ${contactForm.elements.name.value.trim()}
+INFORMASI PELANGGAN:
+Nama: ${contactForm.elements.name.value.trim()}
 Email: ${contactForm.elements.email.value.trim()}
-Phone Number: ${contactForm.elements.phone.value.trim()}
+Nomor telepon: ${contactForm.elements.phone.value.trim()}
 
-COMPLAINT INFORMATION:
-Topic: ${contactForm.elements.topic.value}
-Selected Products: ${productText}
-Complaint Category: ${selectedCategory}
-Subcategory: ${subcategorySelect.value}
-Order ID: ${contactForm.elements.orderId.value.trim() || "Not provided"}
-Incident Date: ${contactForm.elements.incidentDate.value}
-Complaint Ticket: ${ticketNumber}
+INFORMASI LAPORAN:
+Topik: ${topicLabels[contactForm.elements.topic.value]}
+Produk yang dipilih: ${productText}
+Kategori: ${selectedCategory}
+Detail: ${subcategorySelect.value}
+Nomor pesanan: ${contactForm.elements.orderId.value.trim() || "Tidak dicantumkan"}
+Tanggal kejadian: ${contactForm.elements.incidentDate.value}
+Nomor referensi: ${ticketNumber}
 
-COMPLAINT DETAILS:
+RINCIAN LAPORAN:
 ${contactForm.elements.message.value.trim()}
 
-PREFERRED RESOLUTION:
-${contactForm.elements.resolution.value || "Not specified"}
+SOLUSI YANG DIHARAPKAN:
+${contactForm.elements.resolution.value || "Belum ditentukan"}
 
-Please review this complaint and assist the customer.
+Mohon tinjau laporan ini dan bantu pelanggan.
 
-QUICKBITE CUSTOMER SERVICE.`;
+LAYANAN PELANGGAN QUICKBITE.`;
 }
 
 document.querySelectorAll(".topic-tab").forEach((tab) => {
@@ -208,10 +214,10 @@ document.querySelectorAll(".topic-tab").forEach((tab) => {
     const topic = tab.dataset.topic;
     contactForm.elements.topic.value = topic;
     document.getElementById("topic-description").textContent = topicDescriptions[topic];
-    document.getElementById("category-heading").textContent = topic === "Restaurant Complaint" ? "Select Complaint Category" : "Choose a Support Category";
+    document.getElementById("category-heading").textContent = topic === "Restaurant Complaint" ? "Pilih kategori keluhan" : "Pilih kategori bantuan";
     document.querySelector("#category-heading + p").textContent = topic === "Restaurant Complaint"
-      ? "Choose a category, then select the most relevant detail."
-      : "Choose the area that best matches your question or suggestion.";
+      ? "Pilih kategori, lalu tentukan detail yang paling sesuai."
+      : "Pilih bidang yang paling sesuai dengan pertanyaan atau saran Anda.";
     productsSection.hidden = topic !== "Restaurant Complaint";
     invalidatePreparedTicket();
     selectedCategory = "";
@@ -281,12 +287,12 @@ photoInput.addEventListener("change", () => {
   const files = [...photoInput.files];
   if (files.length > 3) {
     photoInput.value = "";
-    formStatus.textContent = "You can upload a maximum of 3 photos.";
+    formStatus.textContent = "Anda dapat mengunggah maksimal 3 foto.";
     return;
   }
   if (files.some((file) => !file.type.startsWith("image/"))) {
     photoInput.value = "";
-    formStatus.textContent = "Please choose image files only.";
+    formStatus.textContent = "Silakan pilih file gambar saja.";
     return;
   }
   files.forEach((file) => {
@@ -296,7 +302,7 @@ photoInput.addEventListener("change", () => {
     preview.className = "photo-preview";
     const image = document.createElement("img");
     image.src = url;
-    image.alt = `Preview: ${file.name}`;
+    image.alt = `Pratinjau: ${file.name}`;
     preview.append(image);
     photoPreviews.append(preview);
   });
