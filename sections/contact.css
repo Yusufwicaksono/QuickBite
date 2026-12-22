@@ -98,6 +98,45 @@
 .button-whatsapp-icon { font-size: 19px; line-height: 1; }
 .location-email { justify-self: center; color: #c9c1b6; font-size: 11px; transition: color .2s ease; }
 
+.support-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 7% 12%, rgba(255,198,41,.19), transparent 30%),
+    radial-gradient(ellipse at 96% 56%, rgba(201,20,30,.08), transparent 32%),
+    linear-gradient(130deg, #fff8e9, #f2e5d3 55%, #fff8ee);
+}
+
+.support-section::before,
+.support-section::after {
+  position: absolute;
+  z-index: -1;
+  width: clamp(210px, 32vw, 400px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(118,77,44,.1);
+  border-radius: 46% 54% 58% 42% / 45% 44% 56% 55%;
+  content: "";
+  pointer-events: none;
+}
+
+.support-section::before {
+  top: -220px;
+  right: -95px;
+  box-shadow: 0 0 0 22px rgba(255,255,255,.15), 0 0 0 46px rgba(118,77,44,.025);
+}
+
+.support-section::after {
+  bottom: -225px;
+  left: -130px;
+  background: radial-gradient(circle, rgba(201,20,30,.05), transparent 69%);
+}
+
+.support-container {
+  position: relative;
+  z-index: 1;
+}
+
 @media (max-width: 760px) {
   .support-section { padding: 45px 0 65px; }
   .support-hero { margin-bottom: 23px; }

@@ -1,5 +1,33 @@
 .reservation-section {
-  background: linear-gradient(125deg, #fff3dc 0%, #fff1ec 51%, #f0effb 100%);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 8% 88%, rgba(201,20,30,.07), transparent 33%),
+    linear-gradient(125deg, #fbf2e5 0%, #f0e2d0 54%, #f8efdf 100%);
+}
+
+.reservation-section::before {
+  position: absolute;
+  z-index: -1;
+  top: -42%;
+  right: -9%;
+  width: min(68vw, 820px);
+  min-width: 480px;
+  aspect-ratio: 1;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 38% 42%, rgba(117,76,51,.9), rgba(56,37,29,.97) 64%),
+    var(--dark-brown);
+  box-shadow: 0 0 0 24px rgba(255,255,255,.12), 0 0 0 52px rgba(117,76,51,.05);
+  content: "";
+  pointer-events: none;
+}
+
+.reservation-layout {
+  position: relative;
+  z-index: 1;
 }
 
 .reservation-layout {

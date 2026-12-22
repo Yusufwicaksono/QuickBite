@@ -19,7 +19,8 @@
 --muted: #716e68;
 
 --cream: #fff8eb;
-
+--warm-beige: #f2e5d2;
+--dark-brown: #38251d;
 --line: #eee3d7;
 
 --surface-peach: #fff1e7;
@@ -44,7 +45,7 @@
 
 html { scroll-behavior: smooth; scroll-padding-top: 85px; }
 
-body { margin: 0; color: var(--ink); background: #fffdfa; font-family: var(--font-body); font-size: 15px; -webkit-font-smoothing: antialiased; }
+body { margin: 0; color: var(--ink); background: #fbf5eb; font-family: var(--font-body); font-size: 15px; -webkit-font-smoothing: antialiased; }
 
 body.dialog-open { overflow: hidden; }
 

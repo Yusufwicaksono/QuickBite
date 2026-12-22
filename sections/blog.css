@@ -1,5 +1,46 @@
 .blog { background: linear-gradient(135deg, var(--surface-blue) 0%, var(--surface-lavender) 54%, #fff5ec 100%); }
 
+.blog {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 5% 10%, rgba(215,165,42,.15), transparent 32%),
+    radial-gradient(ellipse at 100% 92%, rgba(201,20,30,.06), transparent 33%),
+    repeating-linear-gradient(0deg, rgba(93,67,43,.018) 0 1px, transparent 1px 5px),
+    linear-gradient(130deg, #f4e8d8, #fbf5eb 55%, #efe1d0);
+}
+
+.blog::before,
+.blog::after {
+  position: absolute;
+  z-index: -1;
+  width: clamp(200px, 30vw, 370px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(95,65,41,.1);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.blog::before {
+  top: -205px;
+  right: -80px;
+  box-shadow: 0 0 0 24px rgba(255,255,255,.13), 0 0 0 50px rgba(95,65,41,.025);
+}
+
+.blog::after {
+  bottom: -225px;
+  left: -125px;
+  border-radius: 46% 54% 37% 63% / 58% 42% 58% 42%;
+  background: radial-gradient(circle, rgba(215,165,42,.1), transparent 70%);
+}
+
+.blog > .container {
+  position: relative;
+  z-index: 1;
+}
+
 .read-more { padding: 0; border: 0; color: var(--red); background: none; font-size: 11px; font-weight: 800; }
 
 .read-more span { display: inline-block; margin-left: 5px; transition: transform .2s ease; }

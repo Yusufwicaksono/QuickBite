@@ -1,6 +1,11 @@
 .about-grid { display: grid; grid-template-columns: 1.08fr 1.13fr .72fr; align-items: center; gap: clamp(28px, 4vw, 55px); }
 
-.about { background: linear-gradient(128deg, #fff8eb 0%, #fffdf9 49%, var(--surface-mint) 100%); }
+.about {
+  background:
+    radial-gradient(ellipse at 9% 12%, rgba(255,198,41,.13), transparent 34%),
+    radial-gradient(ellipse at 93% 88%, rgba(201,20,30,.055), transparent 30%),
+    linear-gradient(128deg, #fff8eb 0%, var(--warm-beige) 55%, #fffaf1 100%);
+}
 
 .about-photo { position: relative; min-height: 390px; }
 
@@ -227,4 +232,98 @@
 
 @media (max-width: 390px) {
 .advantages-grid { grid-template-columns: 1fr; }
+}
+
+.about-page > section {
+  position: relative;
+  isolation: isolate;
+}
+
+.about-page > section > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.about-intro {
+  background:
+    radial-gradient(ellipse at 8% 12%, rgba(216, 165, 42, .16), transparent 34%),
+    radial-gradient(ellipse at 88% 84%, rgba(201, 20, 30, .08), transparent 30%),
+    linear-gradient(125deg, #fff8e9, var(--warm-beige) 57%, #fff8ed);
+}
+
+.about-intro::before,
+.about-story::before,
+.about-purpose::before,
+.about-advantages::before,
+.about-commitment::before,
+.about-cta::before {
+  position: absolute;
+  z-index: 0;
+  width: clamp(190px, 30vw, 390px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(115, 73, 42, .09);
+  border-radius: 42% 58% 60% 40% / 46% 42% 58% 54%;
+  content: "";
+  pointer-events: none;
+}
+
+.about-intro::before {
+  top: 12px;
+  right: 0;
+  background: radial-gradient(circle at 38% 42%, rgba(255,255,255,.62), rgba(232,198,147,.18) 68%, transparent 69%);
+  box-shadow: 0 0 0 20px rgba(255,255,255,.12), 0 0 0 42px rgba(115,73,42,.025);
+}
+
+.about-story {
+  background:
+    radial-gradient(ellipse at 95% 20%, rgba(255, 198, 41, .15), transparent 32%),
+    linear-gradient(135deg, #f7ecdc, #fff9ef 62%, #f5ead9);
+}
+
+.about-story::before {
+  bottom: 12px;
+  left: 0;
+  background: radial-gradient(circle, rgba(201,20,30,.055), transparent 68%);
+}
+
+.about-purpose {
+  background:
+    radial-gradient(ellipse at 7% 90%, rgba(201,20,30,.07), transparent 32%),
+    linear-gradient(120deg, #f1e2ce, #fbf4e9 52%, #f2e7d8);
+}
+
+.about-purpose::before {
+  top: 12px;
+  right: 0;
+  background: radial-gradient(circle, rgba(255,255,255,.72), rgba(215,165,42,.12) 68%, transparent 69%);
+}
+
+.about-advantages {
+  background:
+    radial-gradient(ellipse at 100% 100%, rgba(215,165,42,.14), transparent 36%),
+    linear-gradient(125deg, #fff8ed, #f4e8d8 55%, #fffaf1);
+}
+
+.about-advantages::before {
+  top: 12px;
+  left: 0;
+  background: radial-gradient(circle, rgba(201,20,30,.05), transparent 68%);
+}
+
+.about-commitment::before {
+  top: 12px;
+  right: 0;
+  background: radial-gradient(circle, rgba(255,198,41,.16), transparent 68%);
+}
+
+.about-cta {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(215,165,42,.17), transparent 43%),
+    linear-gradient(135deg, #f5e8d6, #fff8ed 55%, #f7ece0);
+}
+
+.about-cta::before {
+  right: 0;
+  bottom: 12px;
+  background: radial-gradient(circle, rgba(201,20,30,.07), transparent 68%);
 }

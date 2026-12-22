@@ -331,3 +331,39 @@ to { opacity: 1; transform: translateY(0); }
 @media (max-width: 760px) {
 .cart-item-controls .quantity-control button { width: 21px; height: 21px; }
 }
+
+.menu-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 4% 5%, rgba(255,198,41,.18), transparent 30%),
+    radial-gradient(ellipse at 95% 80%, rgba(120,76,43,.09), transparent 34%),
+    repeating-linear-gradient(135deg, rgba(117,77,43,.018) 0 1px, transparent 1px 14px),
+    linear-gradient(135deg, var(--warm-beige), #fbf3e7 53%, #f2e4d1);
+}
+
+.menu-section::before,
+.menu-section::after {
+  position: absolute;
+  z-index: -1;
+  width: clamp(210px, 31vw, 390px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(110, 72, 43, .1);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.menu-section::before {
+  top: -200px;
+  right: -105px;
+  box-shadow: 0 0 0 22px rgba(255,255,255,.12), 0 0 0 48px rgba(110,72,43,.025);
+}
+
+.menu-section::after {
+  bottom: -240px;
+  left: -145px;
+  border-radius: 43% 57% 64% 36% / 47% 41% 59% 53%;
+  background: radial-gradient(circle at center, rgba(201,20,30,.04), transparent 69%);
+}
