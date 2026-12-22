@@ -229,7 +229,7 @@ to { opacity: 1; transform: translateY(0); }
 .dialog-order { margin-top: 8px; }
 
 @media (max-width: 1050px) {
-.menu-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.menu-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @media (min-width: 761px) and (max-width: 950px) {

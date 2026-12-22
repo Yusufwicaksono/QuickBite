@@ -98,8 +98,7 @@ function addToCart(index, button) {
 
 function renderMenu() {
   const query = searchInput.value.trim().toLocaleLowerCase("id");
-  const menuPool = activeCategory === "All" ? menuItems.slice(0, 4) : menuItems;
-  const filtered = menuPool.filter((item) => {
+  const filtered = menuItems.filter((item) => {
     const matchesCategory = activeCategory === "All" || item.category === activeCategory;
     const matchesQuery = `${item.name} ${item.category} ${item.description}`.toLocaleLowerCase("id").includes(query);
     return matchesCategory && matchesQuery;
@@ -110,7 +109,7 @@ function renderMenu() {
     return `
       <article class="menu-card">
         <button class="menu-card-image" type="button" data-product="${itemIndex}" aria-label="Lihat detail ${item.name}">
-          <img src="${imageUrl(item.image)}" alt="${item.name}" loading="lazy">
+          <img src="${item.localImage}" alt="${item.name}" loading="lazy">
           <span class="menu-tag">${item.tag}</span>
         </button>
         <div class="menu-card-body">
@@ -127,14 +126,14 @@ function renderMenu() {
   }).join("");
   noResults.hidden = filtered.length !== 0;
   const allCount = document.querySelector('.filter-button[data-category="All"] span');
-  allCount.textContent = "4";
+  allCount.textContent = String(menuItems.length);
 }
 
 function showProduct(index) {
   const item = menuItems[index];
   if (!item) return;
   openDialog(`
-    <img class="dialog-image" src="${imageUrl(item.image, 1100)}" alt="${item.name}">
+    <img class="dialog-image" src="${item.localImage}" alt="${item.name}">
     <div class="dialog-body">
       <span class="dialog-category">${item.category} · ${item.tag}</span>
       <h2 id="detail-title">${item.name}</h2>
@@ -169,7 +168,7 @@ function renderCartContents() {
     const item = menuItems[index];
     return `
       <article class="cart-item">
-        <img src="${imageUrl(item.image, 180)}" alt="">
+        <img src="${item.localImage}" alt="">
         <div class="cart-item-info">
           <h3>${item.name}</h3>
           <span>${formatPrice(item.price)} / item</span>
