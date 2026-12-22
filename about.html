@@ -21,14 +21,120 @@
     <button class="menu-toggle" type="button" aria-label="Buka navigasi" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button>
     <div class="nav-links" id="primary-nav"><a href="index.html">Home</a><a href="about.html" aria-current="page">About Us</a><a href="menu.html">Our Menu</a><a href="promotions.html">Promotions</a><a href="blog.html">Blog</a><a href="contact.html">Contact Us</a><a href="reservation.html">Reservations</a><a class="cart-button" href="menu.html?cart=1" aria-label="Keranjang, 0 item">🛒 Cart <span class="cart-count" id="cart-count" aria-live="polite">0</span></a><a class="button button-primary nav-order" href="https://wa.me/6281226470386?text=Halo%20QuickBite%2C%20saya%20ingin%20memesan." target="_blank" rel="noopener noreferrer">Order Now <span aria-hidden="true">↗</span></a></div>
   </nav></header>
-  <main>
-    <section class="about section-pad" id="about">
-      <div class="container about-grid">
-        <div class="about-photo reveal"><img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=950&q=85" alt="Suasana hangat restoran QuickBite" loading="lazy"><div class="photo-stamp"><span>GOOD FOOD</span><strong>Good Mood!</strong><span>Since day one ✦</span></div><div class="photo-accent" aria-hidden="true">✦</div></div>
-        <div class="about-copy reveal"><span class="eyebrow"><span class="eyebrow-dot"></span> A little about us</span><h1 class="section-title">Good food.<br><span>Good mood.</span></h1><p>Di QuickBite, kami percaya momen bahagia bisa dimulai dari gigitan pertama. Kami menyajikan makanan favorit dengan bahan segar, rasa yang selalu bikin kangen, dan harga yang ramah di kantong.</p><p>Dari burger juicy hingga ayam crispy yang renyah, semua dibuat dengan sepenuh hati dan disajikan secepat yang kamu suka.</p>
-          <div class="features"><div class="feature"><span class="feature-icon">♧</span><strong>Fresh<br>Ingredients</strong></div><div class="feature"><span class="feature-icon">ϟ</span><strong>Fast<br>Service</strong></div><div class="feature"><span class="feature-icon">♥</span><strong>Great<br>Taste</strong></div></div>
+  <main class="about-page" id="about">
+    <section class="about-intro section-pad" aria-labelledby="about-title">
+      <div class="container about-intro-grid">
+        <div class="about-intro-copy reveal">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> Mengenal QuickBite</span>
+          <h1 class="section-title" id="about-title">GOOD FOOD.<br><span>GOOD MOOD.</span></h1>
+          <p>QuickBite adalah restoran fast food modern yang hadir untuk memberikan pengalaman kuliner praktis, lezat, dan menyenangkan bagi setiap pelanggan. Kami percaya bahwa makanan bukan sekadar kebutuhan, tetapi juga bagian dari kebahagiaan dan momen kebersamaan.</p>
+          <p>QuickBite menghadirkan berbagai pilihan makanan favorit, mulai dari burger juicy, ayam crispy, makanan paket, camilan, hingga minuman segar yang cocok dinikmati kapan saja.</p>
+          <p>Dengan mengutamakan kualitas bahan, cita rasa, pelayanan yang cepat, serta harga yang bersahabat, QuickBite berkomitmen menjadi pilihan restoran favorit bagi semua kalangan.</p>
         </div>
-        <div class="values reveal"><article class="value-card"><span class="value-icon">◎</span><div><h3>Our Vision</h3><p>Menjadi restoran fast food pilihan utama untuk momen istimewa setiap hari.</p></div></article><article class="value-card"><span class="value-icon">↗</span><div><h3>Our Mission</h3><p>Menyajikan makanan lezat dengan pelayanan cepat dan kualitas terbaik.</p></div></article><div class="values-note"><span>Made fresh.</span> Served with a smile.</div></div>
+        <div class="about-intro-visual reveal">
+          <img class="about-intro-photo" src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1100&q=85" alt="Interior restoran modern dengan area makan yang nyaman" fetchpriority="high">
+          <img class="about-food-photo" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=620&q=82" alt="Burger juicy dengan bahan segar" loading="lazy">
+          <span class="about-photo-tag">Lezat di setiap momen</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-story section-pad" aria-labelledby="story-title">
+      <div class="container about-story-grid">
+        <div class="about-story-visual reveal">
+          <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=1000&q=85" alt="Koki sedang menyiapkan hidangan di dapur restoran" loading="lazy">
+          <span class="story-image-note">Disiapkan dengan sepenuh hati</span>
+        </div>
+        <div class="about-story-copy reveal">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> Cerita kami</span>
+          <h2 class="section-title" id="story-title">OUR <span>STORY</span></h2>
+          <p>QuickBite dibangun dari sebuah konsep sederhana, yaitu menghadirkan makanan cepat saji yang lezat, praktis, dan dapat dinikmati oleh semua orang.</p>
+          <p>Kami ingin menciptakan tempat makan yang memberikan pengalaman menyenangkan, baik bagi pelanggan yang ingin menikmati makanan bersama keluarga, teman, maupun mereka yang membutuhkan makanan praktis di tengah kesibukan.</p>
+          <p>Melalui inovasi menu dan pelayanan yang terus dikembangkan, QuickBite berusaha memberikan pengalaman kuliner yang lebih baik kepada setiap pelanggan.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-purpose section-pad" aria-labelledby="purpose-title">
+      <div class="container">
+        <div class="about-section-heading reveal">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> Arah dan tujuan kami</span>
+          <h2 class="section-title" id="purpose-title">OUR VISION <span>&amp;</span> MISSION</h2>
+        </div>
+        <div class="purpose-grid">
+          <article class="purpose-card purpose-vision reveal">
+            <span class="purpose-icon" aria-hidden="true">◎</span>
+            <h3>OUR VISION</h3>
+            <p>Menjadi restoran fast food pilihan utama pelanggan dengan menghadirkan makanan berkualitas, pelayanan terbaik, dan pengalaman kuliner yang menyenangkan.</p>
+          </article>
+          <article class="purpose-card purpose-mission reveal">
+            <span class="purpose-icon" aria-hidden="true">✦</span>
+            <h3>OUR MISSION</h3>
+            <ol>
+              <li>Menyajikan makanan dan minuman dengan kualitas serta cita rasa terbaik.</li>
+              <li>Mengutamakan kebersihan dan kualitas bahan makanan.</li>
+              <li>Memberikan pelayanan yang cepat, ramah, dan profesional.</li>
+              <li>Menawarkan pilihan menu dengan harga yang terjangkau.</li>
+              <li>Terus berinovasi mengikuti kebutuhan dan selera pelanggan.</li>
+            </ol>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-advantages section-pad" aria-labelledby="advantages-title">
+      <div class="container">
+        <div class="about-section-heading reveal">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> Yang membuat kami berbeda</span>
+          <h2 class="section-title" id="advantages-title">WHY CHOOSE <span>QUICKBITE?</span></h2>
+          <p>Hal sederhana yang membuat setiap kunjungan terasa lebih menyenangkan.</p>
+        </div>
+        <div class="advantages-grid">
+          <article class="advantage-card reveal">
+            <span class="advantage-icon" aria-hidden="true">♧</span>
+            <h3>Fresh Ingredients</h3>
+            <p>Mengutamakan bahan makanan berkualitas untuk menghasilkan hidangan yang lezat.</p>
+          </article>
+          <article class="advantage-card reveal">
+            <span class="advantage-icon" aria-hidden="true">♥</span>
+            <h3>Delicious Taste</h3>
+            <p>Menghadirkan cita rasa yang menggugah selera dalam setiap menu.</p>
+          </article>
+          <article class="advantage-card reveal">
+            <span class="advantage-icon" aria-hidden="true">ϟ</span>
+            <h3>Fast &amp; Friendly Service</h3>
+            <p>Memberikan pelayanan cepat, ramah, dan nyaman kepada pelanggan.</p>
+          </article>
+          <article class="advantage-card reveal">
+            <span class="advantage-icon" aria-hidden="true">Rp</span>
+            <h3>Affordable Prices</h3>
+            <p>Menyediakan berbagai pilihan makanan dengan harga yang bersahabat.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-commitment section-pad" aria-labelledby="commitment-title">
+      <div class="container about-commitment-inner reveal">
+        <span class="commitment-mark" aria-hidden="true">“</span>
+        <div>
+          <span class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span> Komitmen kami</span>
+          <h2 id="commitment-title">OUR COMMITMENT TO YOU</h2>
+          <p>Kepuasan pelanggan adalah prioritas kami. QuickBite berkomitmen untuk terus menjaga kualitas makanan, kebersihan restoran, dan pelayanan agar setiap kunjungan memberikan pengalaman yang positif.</p>
+          <p>Kami juga terbuka terhadap kritik, saran, dan masukan pelanggan sebagai bagian dari upaya meningkatkan kualitas layanan QuickBite.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-cta section-pad" aria-labelledby="about-cta-title">
+      <div class="container about-cta-inner reveal">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> Saatnya menikmati</span>
+        <h2 id="about-cta-title">READY FOR A <span>QUICKBITE?</span></h2>
+        <p>Temukan menu favoritmu dan nikmati pengalaman makan yang lezat bersama QuickBite!</p>
+        <div class="about-cta-actions">
+          <a class="button button-primary" href="menu.html">EXPLORE OUR MENU <span aria-hidden="true">→</span></a>
+          <a class="button about-contact-button" href="contact.html">CONTACT US <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
     </section>
   </main>
