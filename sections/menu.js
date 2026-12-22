@@ -233,7 +233,7 @@ function renderCheckout() {
   dialogContent.innerHTML = `
     <div class="payment-content">
       <button class="payment-back" type="button" data-back-to-cart>← Kembali ke keranjang</button>
-      <div class="payment-brand"><span class="brand-mark" aria-hidden="true">🍔</span><span class="brand-name">Quick<span>Bite</span></span></div>
+      <div class="payment-brand"><img class="brand-mark" src="assets/images/quickbite-burger.svg" alt=""><span class="brand-name">Quick<span>Bite</span></span></div>
       <span class="dialog-category">YOUR QUICKBITE ORDER</span>
       <h2 id="detail-title">Checkout</h2>
       <p class="payment-intro">Periksa pesanan sebelum mengirim ke admin.</p>
